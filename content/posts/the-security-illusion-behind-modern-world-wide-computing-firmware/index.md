@@ -1,7 +1,7 @@
 +++
 title = "The world-wide security illusion behind modern computing firmware"
 description = "Your computer is secure. Right?"
-date = "2026-09-08T01:07:02.000+01:00"
+date = "2026-09-11T01:17:54.000+01:00"
 toc = true
 tags = ["edk2", "uefi", "firmware", "ami", "phoenix", "insyde"]
 +++
