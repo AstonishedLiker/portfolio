@@ -6,7 +6,7 @@ toc = true
 tags = ["edk2", "uefi", "firmware", "ami", "phoenix", "insyde"]
 +++
 
-<!-- ![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fhexaliker.fr%2Fposts%2Fthe-security-illusion-behind-modern-world-wide-computing-firmware&label=views+%28day+%2F+all+time%29+&icon=eye-fill&color=%232362a0&message=&style=for-the-badge&tz=UTC) -->
+![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fhexaliker.fr%2Fposts%2Fthe-security-illusion-behind-modern-world-wide-computing-firmware&label=views+%28day+%2F+all+time%29+&icon=eye-fill&color=%232362a0&message=&style=for-the-badge&tz=UTC)
 
 ## What's a computer?
 
