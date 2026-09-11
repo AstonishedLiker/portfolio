@@ -28,7 +28,7 @@ That puts the scale into perspective: UEFI is already the firmware foundation of
 
 > ![A screenshot of InsydeH2O's Page on Insyde Software's website](./insydeh2o-marketing.png)
 > _Source: https://www.insyde.com/products/insydeh2o/_<br/>
-> _Date: 07/09/2026_
+> _Date: 09/07/2026_
 
 Modern UEFI-compliant firmware typically implements a variety of security mechanisms, whether that would be Secure Boot, TPM 2.0 support, measured boot and signed firmware updates. Those are the very same features that end users all benefit from and recognize, which is why they are all advertised on IBV websites, like Insyde Software's in the screenshot above.
 
