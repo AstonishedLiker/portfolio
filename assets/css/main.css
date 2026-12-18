@@ -1791,3 +1791,23 @@ a.contact-method:hover {
 @media (max-width: 640px) {
   .gb-verified::after { display: none; }
 }
+
+.gb-icon-btn {
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 0.2rem;
+  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+}
+.gb-icon-btn svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+.gb-icon-btn:hover {
+  color: var(--destructive);
+  background: var(--muted);
+}

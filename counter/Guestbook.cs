@@ -511,6 +511,7 @@ public partial class Program
                 url = row.UserId.StartsWith("gh:") ? "https://github.com/" + row.Username : "",
                 avatar = row.Avatar,
                 verified = row.Verified,
+                own = !string.IsNullOrEmpty(myId) && row.UserId == myId,
                 body = row.Body,
                 created = row.Created,
                 reactions = counts,
@@ -531,12 +532,6 @@ public partial class Program
         @"^[\u0020-\u007E\u00A0-\u017F\u2000-\u206F\u20A0-\u20BF\n\r]+$",
         RegexOptions.Compiled);
 
-    // Safety-moderation models flag harmful content (hate, violence, sexual, ...)
-    // but not plain profanity, so block swear words directly (English + French).
-    private static readonly Regex ProfanityRegex = new Regex(
-        @"\b(fuck|shit|bitch|bastard|asshole|cunt|pussy|whore|slut|faggot|nigga|nigger|retard|merde|pute|connard|connasse|salope|enculé|batard)\w{0,3}\b",
-        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
-
     private static readonly HashSet<string> AllowedReactions = new HashSet<string>(StringComparer.Ordinal)
     { "heart", "up", "down", "laugh", "wow", "sad", "angry", "check", "cross" };
 
@@ -553,14 +548,25 @@ public partial class Program
             if (!resp.IsSuccessStatusCode) return false;
             var body = await resp.Content.ReadAsStringAsync();
             using var doc = JsonDocument.Parse(body);
-            if (doc.RootElement.TryGetProperty("results", out var results) && results.GetArrayLength() > 0)
-            {
-                var first = results[0];
-                if (first.TryGetProperty("flagged", out var f)) return f.GetBoolean();
-            }
-            return false;
+            return HasFlaggedModerationCategory(doc.RootElement);
         }
         catch { return false; }
+    }
+
+    private static bool HasFlaggedModerationCategory(JsonElement root)
+    {
+        if (!root.TryGetProperty("results", out var results) || results.ValueKind != JsonValueKind.Array)
+            return false;
+        foreach (var result in results.EnumerateArray())
+        {
+            if (!result.TryGetProperty("categories", out var categories) || categories.ValueKind != JsonValueKind.Object)
+                continue;
+            foreach (var category in categories.EnumerateObject())
+            {
+                if (category.Value.ValueKind == JsonValueKind.True) return true;
+            }
+        }
+        return false;
     }
 
     private static async Task<IResult> HandlePostMessage(HttpContext ctx)
@@ -577,7 +583,6 @@ public partial class Program
         if (text.Length == 0) return Results.BadRequest(new { error = "Message is empty." });
         if (text.Length > 1000) return Results.BadRequest(new { error = "Message is too long (max 1000 characters)." });
         if (!AllowedMessageChars.IsMatch(text)) return Results.BadRequest(new { error = "Message contains unsupported characters." });
-        if (ProfanityRegex.IsMatch(text)) return Results.BadRequest(new { error = "Message contains inappropriate language." });
 
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
@@ -667,9 +672,18 @@ public partial class Program
     {
         var me = GetSession(ctx);
         if (me == null) return Results.Unauthorized();
-        if (!me.IsAdmin) return Results.Json(new { error = "Forbidden." }, statusCode: 403);
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
+        string? authorId = null;
+        using (var c = conn.CreateCommand())
+        {
+            c.CommandText = "SELECT user_id FROM messages WHERE id = $m;";
+            c.Parameters.AddWithValue("$m", id);
+            var v = c.ExecuteScalar();
+            if (v == null || v == DBNull.Value) return Results.NotFound();
+            authorId = (string)v;
+        }
+        if (!me.IsAdmin && authorId != me.UserId) return Results.Json(new { error = "Forbidden." }, statusCode: 403);
         using (var c = conn.CreateCommand())
         {
             c.CommandText = "DELETE FROM reactions WHERE message_id = $m;";
