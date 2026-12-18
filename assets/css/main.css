@@ -358,12 +358,15 @@ a.card:hover {
 }
 
 .card-title-image {
-  height: 1.3rem;
+  box-sizing: content-box;
+  height: 1.6rem;
   width: auto;
-  max-width: 9rem;
+  max-width: 12rem;
   object-fit: contain;
+  background: oklch(0.205 0.005 262);
+  padding: 0.3rem 0.55rem;
   border: none;
-  border-radius: 0.35rem;
+  border-radius: 0.45rem;
   margin: 0;
   display: block;
 }
