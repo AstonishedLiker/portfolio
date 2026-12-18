@@ -3,9 +3,11 @@
   <nav class="dock" aria-label="Main navigation">
     {{- range site.Menus.main }}
       {{- $url := .URL | relURL -}}
-      {{- $active := eq $current $url -}}
-      {{- if ne $current "/" -}}
-        {{- $active = or $active (strings.HasPrefix $current $url) -}}
+      {{- $active := false -}}
+      {{- if eq $url "/" -}}
+        {{- $active = eq $current "/" -}}
+      {{- else -}}
+        {{- $active = strings.HasPrefix $current (strings.TrimSuffix "/" $url) -}}
       {{- end -}}
       <a href="{{ $url }}"
          class="dock-item{{ if $active }} active{{ end }}"

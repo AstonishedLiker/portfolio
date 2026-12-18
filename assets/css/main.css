@@ -28,6 +28,7 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.546 0.215 262 / 40%);
+  --dock-bg: oklch(1 0 0 / 0.72);
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -54,6 +55,7 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.707 0.165 254 / 40%);
+  --dock-bg: oklch(0.20 0.005 262 / 0.66);
 }
 
 /* ---------- Reset & base ---------- */
@@ -340,6 +342,16 @@ a.card:hover {
   font-size: 1.2rem;
 }
 
+.card-logo {
+  height: 1.5rem;
+  width: auto;
+  max-width: 6rem;
+  object-fit: contain;
+  border: none;
+  border-radius: 0.25rem;
+  margin: 0;
+}
+
 .card-description {
   color: var(--muted-foreground);
   font-size: 0.925rem;
@@ -415,48 +427,95 @@ a.card:hover {
   border-color: oklch(0.4 0.08 300);
 }
 
-/* ---------- Skills grid ---------- */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-  gap: 0.75rem;
-  margin: 1.5rem 0;
+/* ---------- Skills pills ---------- */
+.skills-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.25rem 0;
 }
 
-.skill-item {
-  display: flex;
-  flex-direction: column;
+.skill-pill {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 1rem 0.5rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.4rem;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition: border-color 0.2s ease, transform 0.2s ease;
-  text-align: center;
+  border-radius: var(--radius-full);
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: var(--foreground);
+  cursor: default;
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
-.skill-item:hover {
+.skill-pill:hover,
+.skill-pill:focus-visible {
   border-color: var(--primary);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  outline: none;
 }
 
-.skill-item img {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0;
+.skill-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 0.45rem;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.dark .skill-icon-wrap {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.skill-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  object-fit: contain;
   border: none;
+  border-radius: 0;
   margin: 0;
 }
 
-.dark .skill-item img.skill-invert {
-  filter: invert(1);
+.skill-name {
+  white-space: nowrap;
 }
 
-.skill-item span {
+/* tooltip with the how/where description */
+.skill-pill::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 260px;
+  white-space: normal;
+  text-align: left;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
   font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--muted-foreground);
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 8px 24px oklch(0 0 0 / 14%);
+  z-index: 60;
+}
+
+.skill-pill:hover::after,
+.skill-pill:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 /* ---------- Post list ---------- */
@@ -588,13 +647,13 @@ a.card:hover {
   gap: 0.5rem;
   height: 3.5rem;
   padding: 0.5rem;
-  background: var(--card);
+  background: var(--dock-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   box-shadow: 0 0 10px 3px oklch(0.546 0.215 262 / 5%),
     0 8px 32px oklch(0 0 0 / 12%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
 }
 
 .dock-item {
@@ -603,7 +662,7 @@ a.card:hover {
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: var(--radius);
+  border-radius: var(--radius-full);
   color: var(--muted-foreground);
   background: transparent;
   border: 1px solid transparent;

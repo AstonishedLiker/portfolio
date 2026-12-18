@@ -18,8 +18,7 @@ enableRobotsTXT = true
 
 [params]
   description = "Alexis Lecam's personal portfolio: firmware, UEFI, obfuscation, and cybersecurity research."
-  subtitle = "Firmware · UEFI · Obfuscation · Cybersecurity"
-  skillIconColor = "62a0ea"
+  subtitle = "I tinker with firmware, UEFI, obfuscation, and cybersecurity."
   # View counter: set enableCounter=true when the counter backend is deployed.
   # counterEndpoint empty = same-origin (nginx proxies /api to the counter).
   # counterEndpoint set to an absolute URL = separately-hosted counter (CORS).
@@ -62,54 +61,61 @@ enableRobotsTXT = true
 
   [[params.footerLinks]]
     name = "Statistics"
-    url = "/stats/"
+    url = "/stats"
 
-  # Skills: derived from evidence in projects & writing.
-  # icon = Simple Icons slug served via cdn.simpleicons.org
-  # local = self-hosted SVG in static/icons/ (for skills without a Simple Icons slug)
+  # Skills: how and where I use each one.
+  # icon = Simple Icons slug (original brand color via cdn.simpleicons.org)
+  # local = self-hosted image in static/icons/ (keeps its original colors)
+  # desc  = one or two sentences on how/where I use it
   [[params.skills]]
     name = "C"
     icon = "c"
+    desc = "I write most of my firmware in C, like SnakePkg and VariableStatusPkg. It's what I reach for when I'm close to the metal."
 
   [[params.skills]]
     name = "UEFI / EDK II"
     local = "uefi.svg"
+    desc = "I build UEFI applications and poke at the boot process with EDK II. SnakePkg and VariableStatusPkg both run on it."
 
   [[params.skills]]
     name = "Python"
     icon = "python"
+    desc = "I use Python for tooling and automation, from firmware-analysis helpers to Discograph. It's my go-to for quick scripts."
 
   [[params.skills]]
     name = "Luau"
     icon = "luau"
+    desc = "I write Luau for my Roblox projects like Solder, HyperText, and OpenAC. Most of my Roblox work is in Luau."
 
   [[params.skills]]
     name = "Linux"
     icon = "linux"
+    desc = "I daily-drive Linux for reversing and self-hosting. GoDebian and my own services run on it."
 
   [[params.skills]]
     name = "Gitea"
     icon = "gitea"
+    desc = "I self-host Gitea for my own repositories, like OneObfuscator and Hydronium. It's where my private projects live."
 
   [[params.skills]]
     name = "Git"
     icon = "git"
+    desc = "I use Git for everything I build. All my code lives in Git repositories."
 
   [[params.skills]]
     name = "Docker"
     icon = "docker"
+    desc = "I package my self-hosted services with Docker, including this site and its counter. Coolify deploys them for me."
 
   [[params.skills]]
     name = "QEMU"
     icon = "qemu"
+    desc = "I test my UEFI applications in QEMU before touching real hardware. SnakePkg was built and debugged there."
 
   [[params.skills]]
     name = "LLDB"
     icon = "llvm"
-
-  [[params.skills]]
-    name = "ARM"
-    icon = "arm"
+    desc = "I debug firmware with LLDB, wired up to QEMU for UEFI apps. It was painful to set up but worth it."
 
 [menu]
   [[menu.main]]

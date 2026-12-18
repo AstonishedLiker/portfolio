@@ -161,56 +161,41 @@
 
     var page = el.getAttribute("data-counter-page") || window.location.pathname;
 
-    // Register the hit (fire and forget, non-blocking)
     var hitUrl = endpoint + "/api/hit";
+    var countUrl = endpoint + "/api/count?page=" + encodeURIComponent(page);
     var payload = JSON.stringify({
       page: page,
       referrer: document.referrer || ""
     });
 
-    if (navigator.sendBeacon) {
-      try {
-        navigator.sendBeacon(
-          hitUrl,
-          new Blob([payload], { type: "application/json" })
-        );
-      } catch (e) {
-        fetch(hitUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: payload,
-          keepalive: true
-        }).catch(function () {});
-      }
-    } else {
-      fetch(hitUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: payload,
-        keepalive: true
-      }).catch(function () {});
+    function showCount() {
+      fetch(countUrl, { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("bad response");
+          return r.json();
+        })
+        .then(function (data) {
+          var target = el.querySelector("[data-counter-value]");
+          if (target && typeof data.count === "number") {
+            target.textContent = data.count.toLocaleString();
+          }
+        })
+        .catch(function () {
+          el.style.display = "none";
+        });
     }
 
-    // Fetch and display the count
-    var countUrl =
-      endpoint +
-      "/api/count?page=" +
-      encodeURIComponent(page);
-
-    fetch(countUrl)
-      .then(function (r) {
-        if (!r.ok) throw new Error("bad response");
-        return r.json();
-      })
-      .then(function (data) {
-        var target = el.querySelector("[data-counter-value]");
-        if (target && typeof data.count === "number") {
-          target.textContent = data.count.toLocaleString();
-        }
-      })
-      .catch(function () {
-        el.style.display = "none";
-      });
+    // Register the hit, then refresh the count so it includes this view.
+    // text/plain keeps this a CORS-safelisted "simple" request (no preflight);
+    // the server parses the JSON body regardless of content type.
+    fetch(hitUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: payload,
+      keepalive: true
+    })
+      .catch(function () {})
+      .then(showCount);
   }
 
   /* ---------- Init ---------- */

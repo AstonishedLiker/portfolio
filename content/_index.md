@@ -21,7 +21,7 @@ Technologies I work with, drawn from the projects I've built and the things I've
 
 # Experience
 
-{{< project name="OpenAC" emoji="🛡️" status="historical" statusLabel="Freelance contract" tagline="Anti-Cheat Engineer · 4Flow · Remote · November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
+{{< project name="OpenAC" logo="openac.png" status="historical" statusLabel="Freelance contract" tagline="Anti-Cheat Engineer · 4Flow · Remote · November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
 I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. I developed and implemented **OpenAC**, a proprietary anti-cheat system written in Luau for the Roblox experience *Da Hood*, at age 16. It was a real production deployment, and I was responsible for the anti-cheat itself.
 
 OpenAC neutralized all forms of cheating during the first two months after launch and kept the game fair.

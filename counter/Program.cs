@@ -62,7 +62,6 @@ public class Program
         app.MapGet("/api/count", HandleCount);
         app.MapGet("/api/stats", () => Results.Ok(BuildStats()));
         app.MapGet("/stats", () => Results.Content(RenderStatsPage(BuildStats()), "text/html; charset=utf-8"));
-        app.MapGet("/stats/", () => Results.Content(RenderStatsPage(BuildStats()), "text/html; charset=utf-8"));
 
         app.Run();
     }
@@ -122,8 +121,9 @@ public class Program
         return Results.Ok(new { ok = true });
     }
 
-    private static IResult HandleCount(string? page)
+    private static IResult HandleCount(HttpContext ctx, string? page)
     {
+        ctx.Response.Headers.CacheControl = "no-store";
         if (!IsValidPage(page))
             return Results.BadRequest(new { error = "invalid page" });
 

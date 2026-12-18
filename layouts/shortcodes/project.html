@@ -1,5 +1,6 @@
 {{- $name := .Get "name" -}}
 {{- $emoji := .Get "emoji" -}}
+{{- $logo := .Get "logo" -}}
 {{- $url := .Get "url" -}}
 {{- $status := .Get "status" -}}
 {{- $statusLabel := .Get "statusLabel" -}}
@@ -7,6 +8,7 @@
 {{- $tags := .Get "tags" -}}
 <div class="card">
   <p class="card-title">
+    {{- with $logo }}<img src="{{ printf "icons/%s" . | relURL }}" alt="{{ $name }} logo" class="card-logo" loading="lazy">{{ end -}}
     {{- with $emoji }}<span class="emoji">{{ . }}</span>{{ end -}}
     {{- if $url -}}
       <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>
