@@ -14,8 +14,8 @@ email = "alexis.lecam@hexaliker.fr"
 [[methods]]
   name = "Matrix"
   icon = "matrix"
-  label = "@alexis.lecam:hexaliker.fr"
-  url = "https://matrix.to/#/@alexis.lecam:hexaliker.fr"
+  label = "@alexis.lecan:matrix.org"
+  url = "https://matrix.to/#/@alexis.lecan:matrix.org"
 
 [[methods]]
   name = "Email"

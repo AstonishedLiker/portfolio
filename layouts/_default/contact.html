@@ -38,7 +38,7 @@
 
   {{- with .Params.github }}
   <a class="contact-wide" href="{{ .url }}" target="_blank" rel="noopener noreferrer" data-github data-github-user="{{ .user }}">
-    <span class="contact-wide-icon">{{ partial "icons/svg/github.html" . }}</span>
+    <span class="contact-wide-icon contact-wide-avatar"><img src="https://github.com/{{ .user }}.png" alt="{{ .user }}" loading="lazy"></span>
     <span class="contact-wide-body">
       <span class="contact-wide-title">GitHub</span>
       <span class="contact-wide-sub">@{{ .user }}</span>
