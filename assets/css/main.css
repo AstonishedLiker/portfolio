@@ -85,6 +85,18 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+html,
+body {
+  overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 ::selection {
   background: var(--primary);
   color: var(--primary-foreground);
@@ -352,6 +364,10 @@ a.card:hover {
   margin: 0;
 }
 
+.card-logo[src*="marianne"] {
+  border-radius: 0;
+}
+
 .card-title-image-link {
   display: inline-flex;
   align-items: center;
@@ -455,6 +471,18 @@ a.card:hover {
   background: oklch(0.3 0.06 140);
   color: oklch(0.85 0.12 140);
   border-color: oklch(0.4 0.08 140);
+}
+
+.tag.status-complete {
+  background: oklch(0.93 0.05 262);
+  color: oklch(0.45 0.15 262);
+  border-color: oklch(0.85 0.08 262);
+}
+
+.dark .tag.status-complete {
+  background: oklch(0.3 0.06 262);
+  color: oklch(0.85 0.12 262);
+  border-color: oklch(0.4 0.08 262);
 }
 
 .tag.status-in-progress {
@@ -599,6 +627,22 @@ a.card:hover {
 .skill-pill:focus-visible::after {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 640px) {
+  .skill-pill::after {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    bottom: auto;
+    max-width: calc(100vw - 2rem);
+    transform: translate(-50%, -50%) translateY(4px);
+  }
+
+  .skill-pill:hover::after,
+  .skill-pill:focus-visible::after {
+    transform: translate(-50%, -50%) translateY(0);
+  }
 }
 
 /* ---------- Post list ---------- */

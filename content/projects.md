@@ -12,7 +12,7 @@ A selection of things I've built or I'm building. I list selected projects rathe
 I'm building Hypervyse with [Evann Borde](https://spxnso.fr/), a modular hypervisor framework for UEFI firmware. It's still early and experimental, so I'm keeping the details light for now.
 {{< /project >}}
 
-{{< project name="SnakePkg" emoji="🐍" url="https://github.com/AstonishedLiker/SnakePkg" status="active" statusLabel="Active" tagline="The classic Snake game reimagined as a UEFI application." tags="EDK II,C,GOP,HII,QEMU" >}}
+{{< project name="SnakePkg" emoji="🐍" url="https://github.com/AstonishedLiker/SnakePkg" status="complete" statusLabel="Complete" tagline="The classic Snake game reimagined as a UEFI application." tags="EDK II,C,GOP,HII,QEMU" >}}
 I built a fully native UEFI graphical application with EDK II, with direct input handling, framebuffer rendering via the **Graphics Output Protocol (GOP)**, and HII-based media integration. I developed and debugged it in QEMU with LLDB symbol loading, and ran it on real hardware.
 
 I documented the whole process, from UEFI boot-flow theory to a playable game, in my article: [Snake in... UEFI?](/posts/snake-in-uefi/).
@@ -37,11 +37,11 @@ I'm reverse-engineering a GoPro HERO7 Silver and getting Debian running on it. I
 {{< /project >}}
 
 {{< project name="OneObfuscator" emoji="🧩" url="https://obfuscator.fr" status="in-progress" statusLabel="In progress" tagline="A Luau obfuscator for advanced software protection." tags="C#,Luau,Obfuscation" >}}
-I'm building OneObfuscator, a Luau obfuscator with control-flow and instruction-level transformations. It's written in C#, and I develop it alongside Hydronium on my self-hosted Gitea instance.
+I'm building OneObfuscator with [Evann Borde](https://spxnso.fr/), a Luau obfuscator with control-flow and instruction-level transformations. It's written in C#, and I develop it alongside Hydronium on my self-hosted Gitea instance.
 {{< /project >}}
 
 {{< project name="Hydronium" titleImage="hydronium.svg" url="https://hydronium.obfuscator.fr" status="in-progress" statusLabel="In progress" tagline="An SSA IR compiler for Luau, written in C# on .NET 10." tags="C#,Luau,Compiler" >}}
-I'm building Hydronium (H₃O), an SSA IR compiler for Luau written in C# on .NET 10. It parses Luau source with [Loretta](https://loretta-oss.dev/), lowers it into its own SSA-form intermediate representation, runs an optimization pipeline over that IR, and emits Luau source back out. OneObfuscator uses Hydronium as its compiler and performs its obfuscation passes on that IR. I develop both on my self-hosted Gitea instance.
+I'm building Hydronium (H₃O) with [Evann Borde](https://spxnso.fr/), an SSA IR compiler for Luau written in C# on .NET 10. It parses Luau source with [Loretta](https://loretta-oss.dev/), lowers it into its own SSA-form intermediate representation, runs an optimization pipeline over that IR, and emits Luau source back out. OneObfuscator uses Hydronium as its compiler and performs its obfuscation passes on that IR. I develop both on my self-hosted Gitea instance.
 {{< /project >}}
 
 ## Smaller Projects & PoCs

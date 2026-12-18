@@ -31,7 +31,7 @@ I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, rem
 <div class="card-metrics">
   <div class="card-metric"><span class="card-metric-value">100K+</span><span class="card-metric-label">cheating attempts detected</span></div>
   <div class="card-metric"><span class="card-metric-value">1/10s</span><span class="card-metric-label">detection rate, at least</span></div>
-  <div class="card-metric"><span class="card-metric-value">4K</span><span class="card-metric-label">concurrent players (CCU) on Da Hood</span></div>
+  <div class="card-metric"><span class="card-metric-value">4K+</span><span class="card-metric-label">concurrent players (CCU) on Da Hood</span></div>
 </div>
 
 OpenAC neutralized all forms of cheating during the first two months after launch and kept the game fair.
