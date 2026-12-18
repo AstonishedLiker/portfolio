@@ -34,8 +34,8 @@ OpenAC neutralized all forms of cheating during the first two months after launc
 
 # Education
 
-{{< project name="Saint-Félix La Salle" logo="saint-felix.svg" status="active" statusLabel="High School" tagline="General track" tags="Mathematics,NSI,MP2I" >}}
-I'm in the general track at Saint-Félix La Salle High School. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI to head toward [MP2I](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles). I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
+{{< project name="Saint Félix-La Salle" logo="saint-felix.svg" url="https://stfelixlasalle.fr/" status="active" statusLabel="High School" tagline="General track" tags="Mathematics,NSI" >}}
+I'm in the general track at Saint Félix-La Salle High School. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI to head toward [MP2I](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles). I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
 {{< /project >}}
 
 <a style="display: none" rel="me" href="https://mastodon.social/@alexis_lecam">Mastodon</a>
