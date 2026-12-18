@@ -1612,3 +1612,105 @@ a.contact-method:hover {
   color: var(--primary);
   text-decoration: underline;
 }
+
+/* long-press sign-in (hold 3s for owner sign-in) */
+.gb-signin {
+  position: relative;
+  overflow: hidden;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.gb-signin .gb-fill {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 0;
+  background: oklch(1 0 0 / 0.30);
+  pointer-events: none;
+}
+.gb-signin.holding .gb-fill {
+  width: 100%;
+  transition: width 3s linear;
+}
+.gb-signin .gb-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* reaction picker */
+.gb-picker-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.gb-picker-btn .gb-picker-plus {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-left: -0.1rem;
+}
+.gb-picker {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  display: inline-flex;
+  gap: 0.15rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 0.25rem;
+  box-shadow: 0 4px 16px oklch(0 0 0 / 0.18);
+  z-index: 30;
+}
+.gb-picker[hidden] {
+  display: none;
+}
+.gb-picker-opt {
+  background: none;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.4rem;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.gb-picker-opt:hover {
+  background: var(--muted);
+}
+.gb-ban {
+  color: var(--destructive);
+}
+
+/* avatars */
+.gb-avatar {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+.gb-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.gb-user .gb-avatar {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* reaction picker trigger icon */
+.gb-picker-icon {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+  color: var(--muted-foreground);
+}
+.gb-picker-btn:hover .gb-picker-icon {
+  color: var(--primary);
+}

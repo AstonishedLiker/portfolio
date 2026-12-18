@@ -582,8 +582,14 @@
     var errorEl = root.querySelector("[data-gb-error]");
     var listEl = root.querySelector("[data-gb-list]");
     var emptyEl = root.querySelector("[data-gb-empty]");
-    var ownerLink = root.querySelector("[data-gb-owner-login]");
     var me = null;
+
+    if (!window.__gbPickerClose) {
+      window.__gbPickerClose = function () {
+        Array.prototype.forEach.call(document.querySelectorAll(".gb-picker"), function (p) { p.hidden = true; });
+      };
+      document.addEventListener("click", window.__gbPickerClose);
+    }
 
     function api(path, opts) {
       opts = opts || {};
@@ -611,10 +617,63 @@
       return b;
     }
 
+    function makeAvatar(username, url) {
+      if (url) {
+        var img = el("img", "gb-avatar");
+        img.src = url;
+        img.alt = "";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        return img;
+      }
+      return el("span", "gb-avatar gb-avatar-fallback", (username || "?").charAt(0));
+    }
+
+    function makeSignInButton() {
+      var btn = el("button", "gb-btn gb-signin");
+      btn.type = "button";
+      btn.appendChild(el("span", "gb-fill"));
+      btn.appendChild(el("span", "gb-label", "Sign in with GitHub"));
+      var timer = null;
+      var done = false;
+      function start(e) {
+        if (e.button != null && e.button !== 0) return;
+        done = false;
+        btn.classList.add("holding");
+        timer = setTimeout(function () {
+          done = true;
+          btn.classList.remove("holding");
+          window.location.href = "/api/auth/pocket/login";
+        }, 3000);
+      }
+      function cancel() {
+        if (timer) { clearTimeout(timer); timer = null; }
+        btn.classList.remove("holding");
+      }
+      btn.addEventListener("pointerdown", start);
+      btn.addEventListener("pointerup", cancel);
+      btn.addEventListener("pointerleave", cancel);
+      btn.addEventListener("pointercancel", cancel);
+      btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      btn.addEventListener("click", function (e) {
+        if (done) { e.preventDefault(); done = false; return; }
+        cancel();
+        window.location.href = "/api/auth/github/login";
+      });
+      return btn;
+    }
+
+    function toggleReact(id, type) {
+      if (!me) return;
+      api("/api/guestbook/messages/" + id + "/react", { method: "POST", body: JSON.stringify({ type: type }) })
+        .then(function () { loadMessages(); });
+    }
+
     function renderAuth() {
       authEl.innerHTML = "";
       if (me) {
         var wrap = el("span", "gb-user");
+        wrap.appendChild(makeAvatar(me.username, me.avatar));
         wrap.appendChild(el("span", null, "Signed in as "));
         wrap.appendChild(el("strong", null, me.username));
         if (me.isAdmin) wrap.appendChild(verifiedBadge());
@@ -631,12 +690,9 @@
         authEl.appendChild(out);
         form.hidden = false;
       } else {
-        var a = el("a", "gb-btn", "Sign in with GitHub");
-        a.href = "/api/auth/github/login";
-        authEl.appendChild(a);
+        authEl.appendChild(makeSignInButton());
         form.hidden = true;
       }
-      if (ownerLink && ownerLink.parentNode) ownerLink.parentNode.hidden = !!(me && me.isAdmin);
     }
 
     var REACTIONS = { heart: "\u2764\uFE0F", up: "\uD83D\uDC4D", down: "\uD83D\uDC4E" };
@@ -661,6 +717,7 @@
         var item = el("div", "gb-message");
         var head = el("div", "gb-message-head");
         var nameWrap = el("span", "gb-name-wrap");
+        nameWrap.appendChild(makeAvatar(m.username, m.avatar));
         nameWrap.appendChild(el("span", "gb-name", m.username));
         if (m.verified) nameWrap.appendChild(verifiedBadge());
         head.appendChild(nameWrap);
@@ -672,24 +729,56 @@
             api("/api/guestbook/messages/" + m.id, { method: "DELETE" }).then(function () { loadMessages(); });
           });
           head.appendChild(del);
+          var ban = el("button", "gb-del gb-ban", "Ban");
+          ban.type = "button";
+          ban.setAttribute("title", "Ban this user from posting for 7 days");
+          ban.addEventListener("click", function () {
+            api("/api/guestbook/messages/" + m.id + "/ban", { method: "POST", body: "{}" }).then(function () { loadMessages(); });
+          });
+          head.appendChild(ban);
         }
         item.appendChild(head);
         item.appendChild(el("div", "gb-body", m.body));
         var react = el("div", "gb-reactions");
         Object.keys(REACTIONS).forEach(function (type) {
-          var active = m.mine.indexOf(type) >= 0;
-          var btn = el("button", "gb-react" + (active ? " active" : ""));
-          btn.type = "button";
-          if (!me) btn.setAttribute("title", "Sign in to react");
-          btn.appendChild(el("span", "gb-react-emoji", REACTIONS[type]));
-          btn.appendChild(el("span", "gb-react-count", String(m.reactions[type] || 0)));
-          btn.addEventListener("click", function () {
-            if (!me) return;
-            api("/api/guestbook/messages/" + m.id + "/react", { method: "POST", body: JSON.stringify({ type: type }) })
-              .then(function () { loadMessages(); });
-          });
-          react.appendChild(btn);
+          var count = m.reactions[type] || 0;
+          var mine = m.mine.indexOf(type) >= 0;
+          if (count === 0 && !mine) return;
+          var pill = el("button", "gb-react" + (mine ? " active" : ""));
+          pill.type = "button";
+          if (!me) pill.setAttribute("title", "Sign in to react");
+          pill.appendChild(el("span", "gb-react-emoji", REACTIONS[type]));
+          pill.appendChild(el("span", "gb-react-count", String(count)));
+          pill.addEventListener("click", function () { toggleReact(m.id, type); });
+          react.appendChild(pill);
         });
+        var pickerWrap = el("span", "gb-picker-wrap");
+        var pickBtn = el("button", "gb-react gb-picker-btn");
+        pickBtn.type = "button";
+        pickBtn.setAttribute("title", me ? "Add reaction" : "Sign in to react");
+        pickBtn.innerHTML = '<svg class="gb-picker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11v1a10 10 0 1 1-9-10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/><path d="M16 5h6"/><path d="M19 2v6"/></svg>';
+        var popup = el("span", "gb-picker");
+        popup.hidden = true;
+        Object.keys(REACTIONS).forEach(function (type) {
+          var opt = el("button", "gb-picker-opt");
+          opt.type = "button";
+          opt.appendChild(el("span", "gb-react-emoji", REACTIONS[type]));
+          opt.addEventListener("click", function (e) {
+            e.stopPropagation();
+            popup.hidden = true;
+            toggleReact(m.id, type);
+          });
+          popup.appendChild(opt);
+        });
+        pickBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var willOpen = popup.hidden;
+          Array.prototype.forEach.call(document.querySelectorAll(".gb-picker"), function (p) { p.hidden = true; });
+          popup.hidden = !willOpen;
+        });
+        pickerWrap.appendChild(pickBtn);
+        pickerWrap.appendChild(popup);
+        react.appendChild(pickerWrap);
         item.appendChild(react);
         listEl.appendChild(item);
       });

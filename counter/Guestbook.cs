@@ -38,6 +38,7 @@ public partial class Program
         public string Provider = "";
         public string UserId = "";
         public string Username = "";
+        public string Avatar = "";
         public bool IsAdmin;
     }
 
@@ -66,6 +67,7 @@ public partial class Program
                 provider TEXT NOT NULL,
                 user_id TEXT NOT NULL,
                 username TEXT NOT NULL,
+                avatar TEXT NOT NULL DEFAULT '',
                 is_admin INTEGER NOT NULL DEFAULT 0,
                 created TEXT NOT NULL DEFAULT (datetime('now')),
                 expires TEXT NOT NULL
@@ -80,6 +82,7 @@ public partial class Program
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 user_id TEXT NOT NULL,
                 username TEXT NOT NULL,
+                avatar TEXT NOT NULL DEFAULT '',
                 verified INTEGER NOT NULL DEFAULT 0,
                 body TEXT NOT NULL,
                 hidden INTEGER NOT NULL DEFAULT 0,
@@ -98,6 +101,8 @@ public partial class Program
             );
             """;
         cmd.ExecuteNonQuery();
+        EnsureColumn(conn, "sessions", "avatar", "TEXT NOT NULL DEFAULT ''");
+        EnsureColumn(conn, "messages", "avatar", "TEXT NOT NULL DEFAULT ''");
     }
 
     public static void MapGuestbookRoutes(WebApplication app)
@@ -113,6 +118,7 @@ public partial class Program
         app.MapGet("/api/guestbook/messages", HandleListMessages);
         app.MapPost("/api/guestbook/messages", (Delegate)HandlePostMessage);
         app.MapPost("/api/guestbook/messages/{id:int}/react", (Delegate)HandleReact);
+        app.MapPost("/api/guestbook/messages/{id:int}/ban", HandleBanUser);
         app.MapDelete("/api/guestbook/messages/{id:int}", HandleDeleteMessage);
     }
 
@@ -166,7 +172,7 @@ public partial class Program
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT provider, user_id, username, is_admin FROM sessions WHERE token = $t AND expires > datetime('now');";
+        cmd.CommandText = "SELECT provider, user_id, username, avatar, is_admin FROM sessions WHERE token = $t AND expires > datetime('now');";
         cmd.Parameters.AddWithValue("$t", token);
         using var r = cmd.ExecuteReader();
         if (!r.Read()) return null;
@@ -175,21 +181,23 @@ public partial class Program
             Provider = r.GetString(0),
             UserId = r.GetString(1),
             Username = r.GetString(2),
-            IsAdmin = r.GetInt64(3) != 0
+            Avatar = r.GetString(3),
+            IsAdmin = r.GetInt64(4) != 0
         };
     }
 
-    private static void CreateSession(HttpContext ctx, string provider, string userId, string username, bool isAdmin)
+    private static void CreateSession(HttpContext ctx, string provider, string userId, string username, string avatar, bool isAdmin)
     {
         var token = NewToken(32);
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "INSERT INTO sessions (token, provider, user_id, username, is_admin, expires) VALUES ($t, $p, $u, $n, $a, datetime('now', '+30 days'));";
+        cmd.CommandText = "INSERT INTO sessions (token, provider, user_id, username, avatar, is_admin, expires) VALUES ($t, $p, $u, $n, $av, $a, datetime('now', '+30 days'));";
         cmd.Parameters.AddWithValue("$t", token);
         cmd.Parameters.AddWithValue("$p", provider);
         cmd.Parameters.AddWithValue("$u", userId);
         cmd.Parameters.AddWithValue("$n", username);
+        cmd.Parameters.AddWithValue("$av", avatar);
         cmd.Parameters.AddWithValue("$a", isAdmin ? 1 : 0);
         cmd.ExecuteNonQuery();
         SetSessionCookie(ctx, token);
@@ -296,8 +304,9 @@ public partial class Program
             var root = udoc.RootElement;
             var login = root.TryGetProperty("login", out var l) ? (l.GetString() ?? "") : "";
             var id = root.TryGetProperty("id", out var i) ? i.GetInt64().ToString() : login;
+            var avatar = root.TryGetProperty("avatar_url", out var av) ? (av.GetString() ?? "") : "";
             if (string.IsNullOrEmpty(login)) return Results.BadRequest(new { error = "GitHub returned no username." });
-            CreateSession(ctx, "github", "gh:" + (string.IsNullOrEmpty(id) ? login : id), login, false);
+            CreateSession(ctx, "github", "gh:" + (string.IsNullOrEmpty(id) ? login : id), login, avatar, false);
         }
         return Results.Redirect(RequestOrigin(ctx) + "/#guestbook");
     }
@@ -405,8 +414,9 @@ public partial class Program
             if (string.IsNullOrEmpty(name) && root.TryGetProperty("name", out var nm)) name = nm.GetString() ?? "";
             if (string.IsNullOrEmpty(name) && root.TryGetProperty("email", out var em)) name = em.GetString() ?? "";
             if (string.IsNullOrEmpty(name)) name = "Alexis";
+            var avatar = root.TryGetProperty("picture", out var pic) ? (pic.GetString() ?? "") : "";
             var isAdmin = _adminSubs.Contains(sub);
-            CreateSession(ctx, "pocket", "pocket:" + sub, name, isAdmin);
+            CreateSession(ctx, "pocket", "pocket:" + sub, name, avatar, isAdmin);
         }
         return Results.Redirect(RequestOrigin(ctx) + "/#guestbook");
     }
@@ -417,7 +427,7 @@ public partial class Program
     {
         var s = GetSession(ctx);
         if (s == null) return Results.Ok(new { user = (object?)null });
-        return Results.Ok(new { user = new { username = s.Username, provider = s.Provider, isAdmin = s.IsAdmin } });
+        return Results.Ok(new { user = new { username = s.Username, provider = s.Provider, avatar = s.Avatar, isAdmin = s.IsAdmin } });
     }
 
     private static IResult HandleLogout(HttpContext ctx)
@@ -448,15 +458,15 @@ public partial class Program
     {
         var me = GetSession(ctx);
         var myId = me?.UserId ?? "";
-        var rows = new List<(long Id, string Username, bool Verified, string Body, string Created)>();
+        var rows = new List<(long Id, string Username, string Avatar, bool Verified, string Body, string Created)>();
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
         using (var cmd = conn.CreateCommand())
         {
-            cmd.CommandText = "SELECT id, username, verified, body, created FROM messages WHERE hidden = 0 ORDER BY id DESC LIMIT 50;";
+            cmd.CommandText = "SELECT id, username, avatar, verified, body, created FROM messages WHERE hidden = 0 ORDER BY id DESC LIMIT 50;";
             using var r = cmd.ExecuteReader();
             while (r.Read())
-                rows.Add((r.GetInt64(0), r.GetString(1), r.GetInt64(2) != 0, r.GetString(3), r.GetString(4)));
+                rows.Add((r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetInt64(3) != 0, r.GetString(4), r.GetString(5)));
         }
         var list = new List<object>();
         foreach (var row in rows)
@@ -487,6 +497,7 @@ public partial class Program
             {
                 id = row.Id,
                 username = row.Username,
+                avatar = row.Avatar,
                 verified = row.Verified,
                 body = row.Body,
                 created = row.Created,
@@ -498,7 +509,7 @@ public partial class Program
         return Results.Ok(new
         {
             messages = list,
-            me = me == null ? null : new { username = me.Username, provider = me.Provider, isAdmin = me.IsAdmin }
+            me = me == null ? null : new { username = me.Username, provider = me.Provider, avatar = me.Avatar, isAdmin = me.IsAdmin }
         });
     }
 
@@ -576,9 +587,10 @@ public partial class Program
         long newId;
         using (var c = conn.CreateCommand())
         {
-            c.CommandText = "INSERT INTO messages (user_id, username, verified, body) VALUES ($u, $n, $v, $b); SELECT last_insert_rowid();";
+            c.CommandText = "INSERT INTO messages (user_id, username, avatar, verified, body) VALUES ($u, $n, $av, $v, $b); SELECT last_insert_rowid();";
             c.Parameters.AddWithValue("$u", me.UserId);
             c.Parameters.AddWithValue("$n", me.Username);
+            c.Parameters.AddWithValue("$av", me.Avatar);
             c.Parameters.AddWithValue("$v", me.IsAdmin ? 1 : 0);
             c.Parameters.AddWithValue("$b", text);
             newId = Convert.ToInt64(c.ExecuteScalar());
@@ -645,6 +657,31 @@ public partial class Program
         {
             c.CommandText = "DELETE FROM messages WHERE id = $m;";
             c.Parameters.AddWithValue("$m", id);
+            c.ExecuteNonQuery();
+        }
+        return Results.Ok(new { ok = true });
+    }
+
+    private static IResult HandleBanUser(HttpContext ctx, int id)
+    {
+        var me = GetSession(ctx);
+        if (me == null) return Results.Unauthorized();
+        if (!me.IsAdmin) return Results.Json(new { error = "Forbidden." }, statusCode: 403);
+        using var conn = new SqliteConnection(_connStr);
+        conn.Open();
+        string? authorId = null;
+        using (var c = conn.CreateCommand())
+        {
+            c.CommandText = "SELECT user_id FROM messages WHERE id = $m;";
+            c.Parameters.AddWithValue("$m", id);
+            var v = c.ExecuteScalar();
+            if (v == null || v == DBNull.Value) return Results.NotFound();
+            authorId = (string)v;
+        }
+        using (var c = conn.CreateCommand())
+        {
+            c.CommandText = "INSERT INTO bans (user_id, until) VALUES ($u, datetime('now', '+7 days')) ON CONFLICT(user_id) DO UPDATE SET until = excluded.until;";
+            c.Parameters.AddWithValue("$u", authorId);
             c.ExecuteNonQuery();
         }
         return Results.Ok(new { ok = true });
