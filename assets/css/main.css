@@ -138,6 +138,36 @@ body {
   display: block;
 }
 
+/* ---------- Page slide transition (grid stays static) ---------- */
+html {
+  background: var(--background);
+}
+
+@keyframes page-enter {
+  from { transform: translateY(2.75rem); opacity: 0; filter: blur(14px); }
+  to { transform: translateY(0); opacity: 1; filter: blur(0); }
+}
+
+@keyframes page-exit {
+  from { transform: translateY(0); opacity: 1; filter: blur(0); }
+  to { transform: translateY(-2.75rem); opacity: 0; filter: blur(14px); }
+}
+
+.container {
+  animation: page-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.container.page-exit {
+  animation: page-exit 0.2s cubic-bezier(0.5, 0, 0.75, 0.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container,
+  .container.page-exit {
+    animation: none;
+  }
+}
+
 /* ---------- Typography ---------- */
 h1, h2, h3, h4, h5, h6 {
   line-height: 1.3;

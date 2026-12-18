@@ -94,8 +94,8 @@
           squares.push({
             x: i * (squareSize + gridGap),
             y: j * (squareSize + gridGap),
-            opacity: Math.random() * 0.3,
-            target: Math.random() * 0.3,
+            opacity: Math.random() * 0.22,
+            target: Math.random() * 0.22,
             speed: 0.005 + Math.random() * 0.02
           });
         }
@@ -142,7 +142,7 @@
         var s = squares[i];
         if (Math.abs(s.opacity - s.target) < 0.01) {
           if (Math.random() < 0.02) {
-            s.target = Math.random() * 0.4;
+            s.target = Math.random() * 0.3;
           }
         } else {
           s.opacity += (s.target - s.opacity) * s.speed * 10;
@@ -301,6 +301,41 @@
     });
   }
 
+  /* ---------- Page slide transition (grid stays static) ---------- */
+  function initPageTransition() {
+    var container = document.querySelector("main.container");
+    if (!container) return;
+
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) container.classList.remove("page-exit");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var t = e.target;
+      var a = t && t.closest ? t.closest("a") : null;
+      if (!a) return;
+      if (a.target === "_blank" || a.hasAttribute("download")) return;
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#") return;
+      var url;
+      try {
+        url = new URL(a.href, window.location.href);
+      } catch (err) {
+        return;
+      }
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      e.preventDefault();
+      container.classList.add("page-exit");
+      var dest = url.href;
+      window.setTimeout(function () {
+        window.location.href = dest;
+      }, 200);
+    });
+  }
+
   /* ---------- Init ---------- */
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
@@ -308,11 +343,13 @@
       initCounter();
       initEmailReveal();
       initGithubStats();
+      initPageTransition();
     });
   } else {
     initGrid();
     initCounter();
     initEmailReveal();
     initGithubStats();
+    initPageTransition();
   }
 })();
