@@ -103,7 +103,7 @@ enableRobotsTXT = true
   [[params.skills]]
     name = "Linux"
     inline = "linux"
-    desc = "I daily-drive Linux on my ThinkPad X260, and I host this website and my other services on my Alienware M15 R2 home server. I've also ported Linux to hardware like the GoPro."
+    desc = "I daily-drive Linux on my ThinkPad X260, and I host this website and my other services on my Alienware M15 R2 home server. I've also ported Debian to hardware like the GoPro."
 
   [[params.skills]]
     name = "Gitea"

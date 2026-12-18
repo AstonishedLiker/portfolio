@@ -458,7 +458,8 @@ public class Program
               .stat-value{font-size:1.75rem;font-weight:700;color:var(--primary);font-family:var(--font-mono);}
               .stat-label{font-size:0.8rem;color:var(--muted-foreground);margin-top:0.25rem;}
               table{width:100%;border-collapse:collapse;margin:0.5rem 0;font-size:0.9rem;}
-              th,td{text-align:left;padding:0.55rem 0.75rem;}
+              th,td{text-align:left;padding:0.55rem 0.75rem;border-bottom:1px solid var(--border);}
+              tbody tr:last-child td{border-bottom:none;}
               th{font-weight:600;color:var(--muted-foreground);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.05em;}
               td{font-family:var(--font-mono);font-size:0.85rem;}
               td.num{text-align:right;}
