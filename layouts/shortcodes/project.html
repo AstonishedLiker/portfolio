@@ -7,7 +7,21 @@
 {{- $tagline := .Get "tagline" -}}
 {{- $tags := .Get "tags" -}}
 {{- $titleImage := .Get "titleImage" -}}
-<div class="card">
+{{- $logoCorner := .Get "logoCorner" -}}
+<div class="card{{ if $logoCorner }} card-corner{{ end }}">
+  {{- if $logoCorner -}}
+  <div class="card-header">
+    <p class="card-title">
+      {{- with $emoji }}<span class="emoji">{{ . }}</span>{{ end -}}
+      {{- if $url -}}
+        <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>
+      {{- else -}}
+        {{ $name }}
+      {{- end -}}
+    </p>
+    {{- with $logo }}<img src="{{ partial "icon-url.html" . }}" alt="{{ $name }} logo" class="card-logo card-logo-corner" loading="lazy">{{ end -}}
+  </div>
+  {{- else -}}
   <p class="card-title">
     {{- if $titleImage -}}
       {{- if $url -}}
@@ -25,6 +39,7 @@
       {{- end -}}
     {{- end -}}
   </p>
+  {{- end -}}
   {{- with $tagline }}
     <p class="card-description">{{ . }}</p>
   {{- end }}

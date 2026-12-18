@@ -368,6 +368,31 @@ a.card:hover {
   border-radius: 0;
 }
 
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.25rem;
+}
+
+.card-header .card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.card-logo.card-logo-corner {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  max-height: 3.3rem;
+  max-width: 7rem;
+  object-fit: contain;
+  margin: 0;
+  border: none;
+}
+
 .card-title-image-link {
   display: inline-flex;
   align-items: center;
