@@ -301,14 +301,96 @@
     });
   }
 
-  /* ---------- Page slide transition (grid stays static) ---------- */
-  function initPageTransition() {
+  /* ---------- Client-side router (no full reload; grid persists) ---------- */
+  function updateDockActive() {
+    var path = window.location.pathname;
+    var links = document.querySelectorAll(".dock-wrapper a.dock-item[href]");
+    Array.prototype.forEach.call(links, function (a) {
+      if (a.target === "_blank") return;
+      var u;
+      try { u = new URL(a.href, window.location.href); } catch (e) { return; }
+      if (u.origin !== window.location.origin) return;
+      var up = u.pathname.replace(/\/$/, "") || "/";
+      var active = up === "/" ? path === "/" : path.indexOf(up) === 0;
+      a.classList.toggle("active", active);
+    });
+  }
+
+  function reinitPage() {
+    initCounter();
+    initEmailReveal();
+    initGithubStats();
+    updateDockActive();
+  }
+
+  function initRouter() {
     var container = document.querySelector("main.container");
     if (!container) return;
+    if (!window.fetch || !window.DOMParser || !window.history || !history.pushState) return;
 
     window.addEventListener("pageshow", function (e) {
       if (e.persisted) container.classList.remove("page-exit");
     });
+
+    function delay(ms) {
+      return new Promise(function (res) { window.setTimeout(res, ms); });
+    }
+
+    function updateHead(doc) {
+      document.title = doc.title;
+      var sels = [
+        'meta[name="description"]',
+        'meta[property="og:title"]',
+        'meta[property="og:description"]',
+        'meta[property="og:url"]',
+        'meta[property="og:image"]',
+        'meta[property="og:type"]',
+        'meta[name="twitter:title"]',
+        'meta[name="twitter:description"]',
+        'meta[name="twitter:image"]',
+        'link[rel="canonical"]'
+      ];
+      Array.prototype.forEach.call(sels, function (sel) {
+        var fresh = doc.head.querySelector(sel);
+        var cur = document.head.querySelector(sel);
+        if (!fresh || !cur) return;
+        if (fresh.tagName === "LINK") cur.setAttribute("href", fresh.getAttribute("href"));
+        else cur.setAttribute("content", fresh.getAttribute("content"));
+      });
+      var freshLd = doc.head.querySelector('script[type="application/ld+json"]');
+      var curLd = document.head.querySelector('script[type="application/ld+json"]');
+      if (freshLd && curLd) curLd.textContent = freshLd.textContent;
+    }
+
+    function playEnter() {
+      container.classList.remove("page-exit");
+      container.style.animation = "none";
+      void container.offsetWidth;
+      container.style.animation = "";
+    }
+
+    function load(url, push, scrollY) {
+      container.classList.add("page-exit");
+      Promise.all([
+        fetch(url, { credentials: "same-origin" }).then(function (r) {
+          if (!r.ok) throw new Error("fetch " + r.status);
+          return r.text();
+        }),
+        delay(200)
+      ]).then(function (res) {
+        var doc = new DOMParser().parseFromString(res[0], "text/html");
+        var newMain = doc.querySelector("main.container");
+        if (!newMain) throw new Error("no main");
+        container.innerHTML = newMain.innerHTML;
+        updateHead(doc);
+        if (push) history.pushState({ scrollY: 0 }, "", url);
+        reinitPage();
+        playEnter();
+        window.scrollTo(0, typeof scrollY === "number" ? scrollY : 0);
+      }).catch(function () {
+        window.location.href = url;
+      });
+    }
 
     document.addEventListener("click", function (e) {
       if (e.defaultPrevented) return;
@@ -320,36 +402,56 @@
       var href = a.getAttribute("href");
       if (!href || href.charAt(0) === "#") return;
       var url;
-      try {
-        url = new URL(a.href, window.location.href);
-      } catch (err) {
-        return;
-      }
+      try { url = new URL(a.href, window.location.href); } catch (err) { return; }
       if (url.origin !== window.location.origin) return;
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
       e.preventDefault();
-      container.classList.add("page-exit");
-      var dest = url.href;
-      window.setTimeout(function () {
-        window.location.href = dest;
-      }, 200);
+      try { history.replaceState({ scrollY: window.scrollY }, "", window.location.href); } catch (err) {}
+      load(url.href, true, 0);
+    });
+
+    window.addEventListener("popstate", function (e) {
+      var y = e.state && typeof e.state.scrollY === "number" ? e.state.scrollY : 0;
+      load(window.location.href, false, y);
+    });
+  }
+
+  /* ---------- Mobile tooltip positioning (X centered, Y follows pill) ---------- */
+  function initTooltipPosition() {
+    var mq = window.matchMedia("(max-width: 640px)");
+    function place(el) {
+      if (!mq.matches) return;
+      var r = el.getBoundingClientRect();
+      var gap = 10;
+      var vh = window.innerHeight;
+      if (r.top + r.height / 2 > vh / 2) {
+        el.style.setProperty("--tt-y", (r.top - gap) + "px");
+        el.style.setProperty("--tt-ty", "-100%");
+      } else {
+        el.style.setProperty("--tt-y", (r.bottom + gap) + "px");
+        el.style.setProperty("--tt-ty", "0%");
+      }
+    }
+    ["pointerover", "pointerdown", "focusin"].forEach(function (evt) {
+      document.addEventListener(evt, function (e) {
+        var t = e.target;
+        var el = t && t.closest ? t.closest(".skill-pill") : null;
+        if (el) place(el);
+      }, { passive: true });
     });
   }
 
   /* ---------- Init ---------- */
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      initGrid();
-      initCounter();
-      initEmailReveal();
-      initGithubStats();
-      initPageTransition();
-    });
-  } else {
+  function boot() {
     initGrid();
-    initCounter();
-    initEmailReveal();
-    initGithubStats();
-    initPageTransition();
+    initRouter();
+    initTooltipPosition();
+    reinitPage();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
   }
 })();

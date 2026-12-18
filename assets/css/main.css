@@ -679,16 +679,40 @@ a.card:hover {
 @media (max-width: 640px) {
   .skill-pill::after {
     position: fixed;
-    top: 50%;
     left: 50%;
+    right: auto;
+    top: var(--tt-y, 50vh);
     bottom: auto;
     max-width: calc(100vw - 2rem);
-    transform: translate(-50%, -50%) translateY(4px);
+    width: max-content;
+    text-align: center;
+    transform: translateX(-50%) translateY(var(--tt-ty, -50%));
   }
 
   .skill-pill:hover::after,
-  .skill-pill:focus-visible::after {
-    transform: translate(-50%, -50%) translateY(0);
+  .skill-pill:focus-visible::after,
+  .skill-pill:focus::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(var(--tt-ty, -50%));
+  }
+
+  .dock-item::after {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 5rem;
+    max-width: calc(100vw - 2rem);
+    white-space: normal;
+    text-align: center;
+    transform: translateX(-50%) translateY(4px);
+  }
+
+  .dock-item:hover::after,
+  .dock-item:focus-visible::after,
+  .dock-item:focus::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
   }
 }
 
@@ -787,6 +811,28 @@ a.card:hover {
 
 .post-content {
   font-size: 1.02rem;
+}
+
+/* ---------- Markdown tables ---------- */
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.post-content th,
+.post-content td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.post-content thead th {
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
 }
 
 .post-footer {
