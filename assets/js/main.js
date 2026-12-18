@@ -102,10 +102,27 @@
       }
     }
 
+    function flagColor(s) {
+      var parts = rgbColor.split(",");
+      var r = parseFloat(parts[0]), g = parseFloat(parts[1]), b = parseFloat(parts[2]);
+      var w = canvas.width / dpr;
+      var t = w > 0 ? s.x / w : 0.5;
+      var strength = 0.25;
+      var k;
+      if (t < 0.5) {
+        k = (0.5 - t) * 2 * strength;
+        r += (70 - r) * k; g += (100 - g) * k; b += (210 - b) * k;
+      } else {
+        k = (t - 0.5) * 2 * strength;
+        r += (210 - r) * k; g += (80 - g) * k; b += (80 - b) * k;
+      }
+      return Math.round(r) + "," + Math.round(g) + "," + Math.round(b);
+    }
+
     function drawSquare(s) {
       ctx.beginPath();
       ctx.rect(s.x * dpr, s.y * dpr, squareSize * dpr, squareSize * dpr);
-      ctx.fillStyle = "rgba(" + rgbColor + ", " + s.opacity + ")";
+      ctx.fillStyle = "rgba(" + flagColor(s) + ", " + s.opacity + ")";
       ctx.fill();
     }
 

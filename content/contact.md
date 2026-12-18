@@ -1,6 +1,6 @@
 +++
 title = "Contact"
-description = "Get in touch with Alexis Lecam."
+description = "Get in touch with me."
 readingtime = false
 layout = "contact"
 email = "alexis.lecam@hexaliker.fr"

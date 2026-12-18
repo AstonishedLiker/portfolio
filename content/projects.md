@@ -41,7 +41,7 @@ I'm building OneObfuscator, a Luau obfuscator with control-flow and instruction-
 {{< /project >}}
 
 {{< project name="Hydronium" titleImage="hydronium.svg" url="https://hydronium.obfuscator.fr" status="in-progress" statusLabel="In progress" tagline="An SSA IR compiler for Luau, written in C# on .NET 10." tags="C#,Luau,Compiler" >}}
-I'm building Hydronium (H₃O), an SSA IR compiler for Luau written in C# on .NET 10. It parses Luau source with Loretta, lowers it into its own SSA-form intermediate representation, runs an optimization pipeline over that IR, and emits Luau source back out. OneObfuscator uses Hydronium as its compiler and performs its obfuscation passes on that IR. I develop both on my self-hosted Gitea instance.
+I'm building Hydronium (H₃O), an SSA IR compiler for Luau written in C# on .NET 10. It parses Luau source with [Loretta](https://loretta-oss.dev/), lowers it into its own SSA-form intermediate representation, runs an optimization pipeline over that IR, and emits Luau source back out. OneObfuscator uses Hydronium as its compiler and performs its obfuscation passes on that IR. I develop both on my self-hosted Gitea instance.
 {{< /project >}}
 
 ## Smaller Projects & PoCs

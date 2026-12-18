@@ -4,6 +4,7 @@
     {{- with .Description }}
       <p class="hero-subtitle">{{ . }}</p>
     {{- end }}
+    <div style="margin-top:0.75rem">{{- partial "view-counter.html" . -}}</div>
   </header>
 
   {{- $pages := .RegularPages -}}
