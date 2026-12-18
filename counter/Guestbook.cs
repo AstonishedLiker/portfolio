@@ -722,7 +722,17 @@ public partial class Program
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
         using var cmd = conn.CreateCommand();
-        cmd.CommandText = "SELECT user_id, username, until FROM bans WHERE until > datetime('now') ORDER BY until ASC;";
+        cmd.CommandText = """
+            SELECT b.user_id,
+                   COALESCE(NULLIF(b.username, ''),
+                            (SELECT s.username FROM sessions s WHERE s.user_id = b.user_id ORDER BY s.created DESC LIMIT 1),
+                            (SELECT m.username FROM messages m WHERE m.user_id = b.user_id ORDER BY m.id DESC LIMIT 1),
+                            b.user_id) AS name,
+                   b.until
+            FROM bans b
+            WHERE b.until > datetime('now')
+            ORDER BY b.until ASC;
+            """;
         using var r = cmd.ExecuteReader();
         while (r.Read())
             list.Add(new { user_id = r.GetString(0), username = r.GetString(1), until = r.GetString(2) });
