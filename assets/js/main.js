@@ -514,11 +514,67 @@
     }, { passive: true });
   }
 
+  /* ---------- Link hover hint (blue globe + full URL above the link) ---------- */
+  function initLinkHint() {
+    if (!window.matchMedia("(hover: hover)").matches) return; // hover devices only
+    var hint = document.createElement("div");
+    hint.id = "linkhint";
+    hint.innerHTML = '<svg class="lh-globe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><span class="lh-url"></span>';
+    document.body.appendChild(hint);
+    var urlSpan = hint.querySelector(".lh-url");
+    var active = null;
+
+    function qualifies(a) {
+      if (!a || !a.href) return false;
+      if (a.closest(".dock-wrapper")) return false;
+      if (a.hasAttribute("data-tooltip")) return false;
+      var href = a.getAttribute("href") || "";
+      if (!href || href.charAt(0) === "#") return false;
+      return true;
+    }
+
+    function show(a) {
+      active = a;
+      urlSpan.textContent = a.href;
+      var r = a.getBoundingClientRect();
+      var gap = 8;
+      var vw = window.innerWidth;
+      var hw = hint.offsetWidth;
+      var hh = hint.offsetHeight;
+      var top = r.top - gap - hh;
+      if (top < 8) top = r.bottom + gap;
+      var left = r.left;
+      if (left + hw > vw - 8) left = vw - 8 - hw;
+      if (left < 8) left = 8;
+      hint.style.top = Math.max(8, top) + "px";
+      hint.style.left = left + "px";
+      hint.classList.add("show");
+    }
+
+    function hide() {
+      active = null;
+      hint.classList.remove("show");
+    }
+
+    document.addEventListener("pointerover", function (e) {
+      var t = e.target;
+      var a = t && t.closest ? t.closest("a[href]") : null;
+      if (a && qualifies(a)) show(a);
+    });
+    document.addEventListener("pointerout", function (e) {
+      var t = e.target;
+      var a = t && t.closest ? t.closest("a[href]") : null;
+      if (a && a === active) hide();
+    });
+    window.addEventListener("scroll", hide, { passive: true });
+  }
+
   /* ---------- Init ---------- */
   function boot() {
     initGrid();
     initRouter();
     initMobileTooltip();
+    initLinkHint();
     reinitPage();
   }
 

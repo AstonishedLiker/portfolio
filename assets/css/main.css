@@ -716,6 +716,47 @@ a.card:hover {
   opacity: 1;
 }
 
+/* Link hover hint: blue globe + full destination URL, shown above the link. */
+#linkhint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: calc(100vw - 2rem);
+  box-sizing: border-box;
+  background: var(--popover);
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  box-shadow: 0 8px 24px oklch(0 0 0 / 14%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 210;
+}
+
+#linkhint.show {
+  opacity: 1;
+}
+
+#linkhint .lh-globe {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+
+#linkhint .lh-url {
+  color: var(--primary);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 @media (max-width: 640px) {
   .skill-pill::after,
   .dock-item::after {
