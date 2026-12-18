@@ -11,11 +11,18 @@
 {{- else -}}
   {{- $title = printf "%s :: %s" .Title site.Title -}}
 {{- end -}}
-{{- $image := "og-image.png" -}}
+{{- $imageURL := "" -}}
 {{- if .Params.image -}}
-  {{- $image = .Params.image -}}
+  {{- $imageURL = .Params.image | absURL -}}
+{{- else -}}
+  {{- $img := resources.Get "og-image.png" -}}
+  {{- if $img -}}
+    {{- $fp := $img | resources.Fingerprint -}}
+    {{- $imageURL = $fp.Permalink -}}
+  {{- else -}}
+    {{- $imageURL = "og-image.png" | absURL -}}
+  {{- end -}}
 {{- end -}}
-{{- $imageURL := $image | absURL -}}
 {{- $pageURL := .Permalink -}}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
