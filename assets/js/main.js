@@ -94,8 +94,8 @@
           squares.push({
             x: i * (squareSize + gridGap),
             y: j * (squareSize + gridGap),
-            opacity: Math.random() * 0.4,
-            target: Math.random() * 0.4,
+            opacity: Math.random() * 0.3,
+            target: Math.random() * 0.3,
             speed: 0.005 + Math.random() * 0.02
           });
         }
@@ -107,17 +107,17 @@
       var r = parseFloat(parts[0]), g = parseFloat(parts[1]), b = parseFloat(parts[2]);
       var w = canvas.width / dpr;
       var t = w > 0 ? s.x / w : 0.5;
-      var strength = 0.85;
+      var strength = 0.65;
       var k;
       if (t < 0.5) {
         k = (0.5 - t) * 2 * strength;
-        r += (40 - r) * k; g += (110 - g) * k; b += (255 - b) * k;
+        r += (58 - r) * k; g += (105 - g) * k; b += (228 - b) * k;
       } else {
         k = (t - 0.5) * 2 * strength;
-        r += (255 - r) * k; g += (70 - g) * k; b += (70 - b) * k;
+        r += (228 - r) * k; g += (76 - g) * k; b += (76 - b) * k;
       }
-      var mid = Math.max(0, 1 - Math.abs(t - 0.5) * 4) * 0.6;
-      r += (250 - r) * mid; g += (250 - g) * mid; b += (255 - b) * mid;
+      var mid = Math.max(0, 1 - Math.abs(t - 0.5) * 4) * 0.48;
+      r += (242 - r) * mid; g += (242 - g) * mid; b += (248 - b) * mid;
       return Math.round(r) + "," + Math.round(g) + "," + Math.round(b);
     }
 
@@ -142,7 +142,7 @@
         var s = squares[i];
         if (Math.abs(s.opacity - s.target) < 0.01) {
           if (Math.random() < 0.02) {
-            s.target = Math.random() * 0.55;
+            s.target = Math.random() * 0.4;
           }
         } else {
           s.opacity += (s.target - s.opacity) * s.speed * 10;
