@@ -316,11 +316,25 @@
     });
   }
 
+  function spaceCornerLogos() {
+    var cards = document.querySelectorAll(".card-corner");
+    Array.prototype.forEach.call(cards, function (card) {
+      var img = card.querySelector(".card-logo-corner");
+      if (!img) return;
+      function set() {
+        card.style.setProperty("--logo-w", img.offsetWidth + "px");
+      }
+      if (img.complete && img.naturalWidth > 0) set();
+      else img.addEventListener("load", set, { once: true });
+    });
+  }
+
   function reinitPage() {
     initCounter();
     initEmailReveal();
     initGithubStats();
     updateDockActive();
+    spaceCornerLogos();
   }
 
   function initRouter() {

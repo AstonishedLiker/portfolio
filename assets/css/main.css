@@ -400,6 +400,15 @@ a.card:hover {
 
 .card-corner {
   position: relative;
+  --logo-w: 4rem;
+}
+
+/* Reserve horizontal space for the absolutely-positioned corner logo so card
+   text never slides underneath it (notably on narrow/mobile screens). The
+   --logo-w variable is set by JS to the logo's rendered width. */
+.card-corner .card-title,
+.card-corner .card-description {
+  padding-right: calc(var(--logo-w, 0px) + 1rem);
 }
 
 .card-logo.card-logo-corner {
