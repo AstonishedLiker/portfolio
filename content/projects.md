@@ -40,6 +40,10 @@ I'm reverse-engineering a **GoPro HERO7 Silver** and getting Debian running on i
 I'm building OneObfuscator, a Luau obfuscator with control-flow and instruction-level transformations. I develop it alongside **Hydronium** on my self-hosted **Gitea** instance.
 {{< /project >}}
 
+{{< project name="Hydronium" titleImage="hydronium.svg" url="https://hydronium.obfuscator.fr" status="in-progress" statusLabel="In progress" tagline="A C# project developed alongside OneObfuscator." tags="C#,Obfuscation" >}}
+I develop Hydronium alongside OneObfuscator on my self-hosted **Gitea** instance. It's written in C#.
+{{< /project >}}
+
 ## Smaller Projects & PoCs
 
 {{< project name="HyperText" emoji="📝" url="https://github.com/AstonishedLiker/HyperText" status="historical" statusLabel="Cancelled" tagline="A Luau library for safely manipulating Roblox RichText." tags="Luau,Roblox" >}}

@@ -352,6 +352,22 @@ a.card:hover {
   margin: 0;
 }
 
+.card-title-image-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.card-title-image {
+  height: 2.25rem;
+  width: auto;
+  max-width: 12rem;
+  object-fit: contain;
+  border: none;
+  border-radius: 0.35rem;
+  margin: 0;
+  display: block;
+}
+
 .card-description {
   color: var(--muted-foreground);
   font-size: 0.925rem;

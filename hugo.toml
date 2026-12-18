@@ -101,9 +101,9 @@ enableRobotsTXT = true
     desc = "The language Luau is derived from. I use it for tooling and small embedded scripts."
 
   [[params.skills]]
-    name = "Linux"
+    name = "GNU/Linux"
     inline = "linux"
-    desc = "I daily-drive Linux on my ThinkPad X260, and I host this website and my other services on my Alienware M15 R2 home server. I've also ported Debian to hardware like the GoPro."
+    desc = "I daily-drive GNU/Linux on my ThinkPad X260, and I host this website and my other services on my Alienware M15 R2 home server. I've also ported Debian to hardware like the GoPro."
 
   [[params.skills]]
     name = "Gitea"

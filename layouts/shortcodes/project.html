@@ -6,14 +6,23 @@
 {{- $statusLabel := .Get "statusLabel" -}}
 {{- $tagline := .Get "tagline" -}}
 {{- $tags := .Get "tags" -}}
+{{- $titleImage := .Get "titleImage" -}}
 <div class="card">
   <p class="card-title">
-    {{- with $logo }}<img src="{{ printf "icons/%s" . | relURL }}" alt="{{ $name }} logo" class="card-logo" loading="lazy">{{ end -}}
-    {{- with $emoji }}<span class="emoji">{{ . }}</span>{{ end -}}
-    {{- if $url -}}
-      <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>
+    {{- if $titleImage -}}
+      {{- if $url -}}
+        <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="card-title-image-link"><img src="{{ printf "icons/%s" $titleImage | relURL }}" alt="{{ $name }}" class="card-title-image" loading="lazy"></a>
+      {{- else -}}
+        <img src="{{ printf "icons/%s" $titleImage | relURL }}" alt="{{ $name }}" class="card-title-image" loading="lazy">
+      {{- end -}}
     {{- else -}}
-      {{ $name }}
+      {{- with $logo }}<img src="{{ printf "icons/%s" . | relURL }}" alt="{{ $name }} logo" class="card-logo" loading="lazy">{{ end -}}
+      {{- with $emoji }}<span class="emoji">{{ . }}</span>{{ end -}}
+      {{- if $url -}}
+        <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>
+      {{- else -}}
+        {{ $name }}
+      {{- end -}}
     {{- end -}}
   </p>
   {{- with $tagline }}
