@@ -38,27 +38,31 @@
 
   {{- with .Params.github }}
   <a class="contact-wide" href="{{ .url }}" target="_blank" rel="noopener noreferrer" data-github data-github-user="{{ .user }}">
-    <span class="contact-wide-icon contact-wide-avatar"><img src="https://github.com/{{ .user }}.png" alt="{{ .user }}" loading="lazy"></span>
-    <span class="contact-wide-body">
-      <span class="contact-wide-title">GitHub</span>
-      <span class="contact-wide-sub">@{{ .user }}</span>
-      <span class="contact-stats" data-github-stats hidden>
-        <span class="contact-stat"><strong data-gh-repos>-</strong> repositories</span>
-        <span class="contact-stat"><strong data-gh-stars>-</strong> stars</span>
-        <span class="contact-stat"><strong data-gh-followers>-</strong> followers</span>
+    <span class="contact-wide-row">
+      <span class="contact-wide-icon contact-wide-avatar"><img src="https://github.com/{{ .user }}.png" alt="{{ .user }}" loading="lazy"></span>
+      <span class="contact-wide-body">
+        <span class="contact-wide-title">GitHub</span>
+        <span class="contact-wide-sub">@{{ .user }}</span>
       </span>
+    </span>
+    <span class="contact-stats" data-github-stats hidden>
+      <span class="contact-stat"><strong data-gh-repos>-</strong> repositories</span>
+      <span class="contact-stat"><strong data-gh-stars>-</strong> stars</span>
+      <span class="contact-stat"><strong data-gh-followers>-</strong> followers</span>
     </span>
   </a>
   {{- end }}
 
   {{- with .Params.linkedin }}
   <a class="contact-wide" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
-    <span class="contact-wide-icon contact-wide-avatar">
-      {{- if .image }}<img src="{{ .image }}" alt="{{ .name }}" loading="lazy">{{ else }}{{ partial "icons/svg/linkedin.html" . }}{{ end }}
-    </span>
-    <span class="contact-wide-body">
-      <span class="contact-wide-title">LinkedIn</span>
-      <span class="contact-wide-sub">{{ .name }}</span>
+    <span class="contact-wide-row">
+      <span class="contact-wide-icon contact-wide-avatar">
+        {{- if .image }}<img src="{{ .image }}" alt="{{ .name }}" loading="lazy">{{ else }}{{ partial "icons/svg/linkedin.html" . }}{{ end }}
+      </span>
+      <span class="contact-wide-body">
+        <span class="contact-wide-title">LinkedIn</span>
+        <span class="contact-wide-sub">{{ .name }}</span>
+      </span>
     </span>
   </a>
   {{- end }}

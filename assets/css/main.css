@@ -1022,8 +1022,9 @@ a.contact-method:hover {
 
 .contact-wide {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
   width: 100%;
   padding: 1.25rem 1.5rem;
   margin: 0.75rem 0;
@@ -1040,6 +1041,12 @@ a.contact-method:hover {
   border-color: var(--primary);
   transform: translateY(-2px);
   box-shadow: 0 4px 24px oklch(0.546 0.215 262 / 8%);
+}
+
+.contact-wide-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .contact-wide-icon {
@@ -1097,7 +1104,7 @@ a.contact-method:hover {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 0.5rem;
+  margin: 0 0 0 4rem;
 }
 
 .contact-stat {
