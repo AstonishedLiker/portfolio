@@ -21,12 +21,12 @@ Technologies I work with, drawn from the projects I've built and the things I've
 
 # Experience
 
-{{< project name="Ministry for Europe and Foreign Affairs" emoji="🏛️" status="historical" statusLabel="Observational internship" tagline="June 2025" >}}
+{{< project name="Ministry for Europe and Foreign Affairs" logo="marianne.svg" status="historical" statusLabel="Observational internship" tagline="June 2025" >}}
 I did a one-month observational internship at the Ministry for Europe and Foreign Affairs in June 2025, on-site in Nantes. I observed IT operations and digital infrastructure in a governmental context and gained insight into how secure internal systems are managed.
 {{< /project >}}
 
 {{< project name="OpenAC" logo="openac.png" status="historical" statusLabel="Freelance contract" tagline="November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
-I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. I developed and implemented **OpenAC**, a proprietary anti-cheat system written in Luau for the Roblox experience [Da Hood](https://www.roblox.com/games/2788229376/Da-Hood), at age 16. It was a real production deployment, and I was responsible for the anti-cheat itself.
+I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. I developed and implemented **OpenAC**, a proprietary anti-cheat system written in Luau for the Roblox experience [Da Hood](https://www.roblox.com/games/2788229376/Da-Hood), at age 15. It was a real production deployment, and I was responsible for the anti-cheat itself.
 
 <div class="card-metrics">
   <div class="card-metric"><span class="card-metric-value">100K+</span><span class="card-metric-label">cheating attempts detected</span></div>
