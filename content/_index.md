@@ -44,7 +44,7 @@ I did a one-week observational internship at Carrefour in February 2024, on-site
 # Education
 
 {{< project name="Saint Félix-La Salle" logo="saint-felix.svg" logoCorner="true" url="https://stfelixlasalle.fr/" status="active" statusLabel="High School" tagline="September 2025 to July 2027" tags="Mathematics,NSI" >}}
-I'm in the general track at Saint Félix-La Salle High School, where I'm preparing my baccalauréat. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI. I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
+I'm in the general track at Saint Félix-La Salle High School, where I'm preparing my baccalauréat. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI. I'm also doing Math Expertes (Advanced Mathematics) and participating in the [Concours Général des Lycéens (CGL)](https://en.wikipedia.org/wiki/Concours_g%C3%A9n%C3%A9ral) in Mathematics and NSI, an elite academic competition. I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
 {{< /project >}}
 
 {{< project name="Externat des Enfants Nantais" logo="externat.webp" logoCorner="true" url="https://www.externat-chavagnes.com/" status="historical" statusLabel="Middle School" tagline="September 2022 to June 2024" >}}
