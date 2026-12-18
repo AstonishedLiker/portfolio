@@ -503,7 +503,7 @@
       document.addEventListener("click", function (e) {
         if (!mq.matches) return;
         var el = target(e);
-        if (el && el.classList.contains("skill-pill")) {
+        if (el && (el.classList.contains("skill-pill") || el.classList.contains("gb-verified"))) {
           if (active === el && tip.classList.contains("show")) hide();
           else show(el);
         } else {
@@ -611,7 +611,6 @@
 
     function verifiedBadge() {
       var b = el("span", "gb-verified");
-      b.setAttribute("title", "Verified");
       b.setAttribute("data-tooltip", "Verified");
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="var(--card)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       return b;
@@ -693,9 +692,20 @@
         authEl.appendChild(makeSignInButton());
         form.hidden = true;
       }
+      loadBans();
     }
 
-    var REACTIONS = { heart: "\u2764\uFE0F", up: "\uD83D\uDC4D", down: "\uD83D\uDC4E" };
+    var REACTIONS = {
+      heart: "❤️",
+      up: "👍",
+      down: "👎",
+      laugh: "😂",
+      wow: "😮",
+      sad: "😢",
+      angry: "😡",
+      check: "✅",
+      cross: "❌"
+    };
 
     function timeAgo(created) {
       var t = new Date(created.replace(" ", "T") + "Z").getTime();
@@ -718,7 +728,15 @@
         var head = el("div", "gb-message-head");
         var nameWrap = el("span", "gb-name-wrap");
         nameWrap.appendChild(makeAvatar(m.username, m.avatar));
-        nameWrap.appendChild(el("span", "gb-name", m.username));
+        if (m.url) {
+          var nameLink = el("a", "gb-name gb-name-link", m.username);
+          nameLink.href = m.url;
+          nameLink.target = "_blank";
+          nameLink.rel = "noopener noreferrer";
+          nameWrap.appendChild(nameLink);
+        } else {
+          nameWrap.appendChild(el("span", "gb-name", m.username));
+        }
         if (m.verified) nameWrap.appendChild(verifiedBadge());
         head.appendChild(nameWrap);
         head.appendChild(el("span", "gb-time", timeAgo(m.created)));
@@ -733,7 +751,7 @@
           ban.type = "button";
           ban.setAttribute("title", "Ban this user from posting for 7 days");
           ban.addEventListener("click", function () {
-            api("/api/guestbook/messages/" + m.id + "/ban", { method: "POST", body: "{}" }).then(function () { loadMessages(); });
+            api("/api/guestbook/messages/" + m.id + "/ban", { method: "POST", body: "{}" }).then(function () { loadMessages(); loadBans(); });
           });
           head.appendChild(ban);
         }
@@ -787,6 +805,32 @@
     function loadMessages() {
       return api("/api/guestbook/messages").then(function (res) {
         renderMessages(res.data.messages || []);
+      });
+    }
+
+    function loadBans() {
+      var bansEl = root.querySelector("[data-gb-bans]");
+      if (!bansEl) return;
+      if (!me || !me.isAdmin) { bansEl.hidden = true; bansEl.innerHTML = ""; return; }
+      api("/api/guestbook/bans").then(function (res) {
+        var bans = res.data.bans || [];
+        bansEl.innerHTML = "";
+        if (!bans.length) { bansEl.hidden = true; return; }
+        bansEl.hidden = false;
+        bansEl.appendChild(el("div", "gb-bans-title", "Banned users"));
+        bans.forEach(function (b) {
+          var row = el("div", "gb-ban-row");
+          row.appendChild(el("span", "gb-ban-user", b.username || b.user_id));
+          row.appendChild(el("span", "gb-ban-until", "until " + b.until));
+          var un = el("button", "gb-del", "Unban");
+          un.type = "button";
+          un.addEventListener("click", function () {
+            api("/api/guestbook/unban", { method: "POST", body: JSON.stringify({ user_id: b.user_id }) })
+              .then(function () { loadBans(); loadMessages(); });
+          });
+          row.appendChild(un);
+          bansEl.appendChild(row);
+        });
       });
     }
 

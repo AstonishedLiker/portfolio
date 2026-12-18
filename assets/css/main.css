@@ -1714,3 +1714,80 @@ a.contact-method:hover {
 .gb-picker-btn:hover .gb-picker-icon {
   color: var(--primary);
 }
+
+/* banned users panel (admin) */
+.gb-bans {
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  background: var(--card);
+}
+.gb-bans[hidden] { display: none; }
+.gb-bans-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: var(--destructive);
+}
+.gb-ban-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+}
+.gb-ban-user { font-weight: 600; }
+.gb-ban-until {
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  margin-right: auto;
+}
+/* let the reaction picker wrap on small screens */
+.gb-picker {
+  flex-wrap: wrap;
+  max-width: 11rem;
+}
+
+/* clickable usernames: inherit color (not blue), subtle underline on hover */
+.gb-name-link {
+  color: inherit;
+  text-decoration: none;
+}
+.gb-name-link:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 2px;
+}
+
+/* verified badge tooltip: CSS on desktop hover, JS tooltip on mobile tap */
+.gb-verified {
+  position: relative;
+}
+.gb-verified::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.2rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  z-index: 40;
+}
+.gb-verified:hover::after,
+.gb-verified:focus-visible::after {
+  opacity: 1;
+}
+@media (max-width: 640px) {
+  .gb-verified::after { display: none; }
+}

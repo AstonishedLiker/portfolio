@@ -97,12 +97,14 @@ public partial class Program
             );
             CREATE TABLE IF NOT EXISTS bans (
                 user_id TEXT PRIMARY KEY,
+                username TEXT NOT NULL DEFAULT '',
                 until TEXT NOT NULL
             );
             """;
         cmd.ExecuteNonQuery();
         EnsureColumn(conn, "sessions", "avatar", "TEXT NOT NULL DEFAULT ''");
         EnsureColumn(conn, "messages", "avatar", "TEXT NOT NULL DEFAULT ''");
+        EnsureColumn(conn, "bans", "username", "TEXT NOT NULL DEFAULT ''");
     }
 
     public static void MapGuestbookRoutes(WebApplication app)
@@ -120,6 +122,8 @@ public partial class Program
         app.MapPost("/api/guestbook/messages/{id:int}/react", (Delegate)HandleReact);
         app.MapPost("/api/guestbook/messages/{id:int}/ban", HandleBanUser);
         app.MapDelete("/api/guestbook/messages/{id:int}", HandleDeleteMessage);
+        app.MapGet("/api/guestbook/bans", HandleListBans);
+        app.MapPost("/api/guestbook/unban", (Delegate)HandleUnban);
     }
 
     // ---------- Shared helpers ----------
@@ -410,8 +414,14 @@ public partial class Program
             var sub = root.TryGetProperty("sub", out var s) ? (s.GetString() ?? "") : "";
             if (string.IsNullOrEmpty(sub)) return Results.BadRequest(new { error = "Identity provider returned no subject." });
             var name = "";
-            if (root.TryGetProperty("preferred_username", out var pn)) name = pn.GetString() ?? "";
-            if (string.IsNullOrEmpty(name) && root.TryGetProperty("name", out var nm)) name = nm.GetString() ?? "";
+            if (root.TryGetProperty("name", out var nm)) name = nm.GetString() ?? "";
+            if (string.IsNullOrEmpty(name))
+            {
+                var given = root.TryGetProperty("given_name", out var gn) ? (gn.GetString() ?? "") : "";
+                var family = root.TryGetProperty("family_name", out var fn) ? (fn.GetString() ?? "") : "";
+                name = (given + " " + family).Trim();
+            }
+            if (string.IsNullOrEmpty(name) && root.TryGetProperty("preferred_username", out var pn)) name = pn.GetString() ?? "";
             if (string.IsNullOrEmpty(name) && root.TryGetProperty("email", out var em)) name = em.GetString() ?? "";
             if (string.IsNullOrEmpty(name)) name = "Alexis";
             var avatar = root.TryGetProperty("picture", out var pic) ? (pic.GetString() ?? "") : "";
@@ -458,20 +468,21 @@ public partial class Program
     {
         var me = GetSession(ctx);
         var myId = me?.UserId ?? "";
-        var rows = new List<(long Id, string Username, string Avatar, bool Verified, string Body, string Created)>();
+        var rows = new List<(long Id, string UserId, string Username, string Avatar, bool Verified, string Body, string Created)>();
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
         using (var cmd = conn.CreateCommand())
         {
-            cmd.CommandText = "SELECT id, username, avatar, verified, body, created FROM messages WHERE hidden = 0 ORDER BY id DESC LIMIT 50;";
+            cmd.CommandText = "SELECT id, user_id, username, avatar, verified, body, created FROM messages WHERE hidden = 0 ORDER BY id DESC LIMIT 50;";
             using var r = cmd.ExecuteReader();
             while (r.Read())
-                rows.Add((r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetInt64(3) != 0, r.GetString(4), r.GetString(5)));
+                rows.Add((r.GetInt64(0), r.GetString(1), r.GetString(2), r.GetString(3), r.GetInt64(4) != 0, r.GetString(5), r.GetString(6)));
         }
         var list = new List<object>();
         foreach (var row in rows)
         {
-            var counts = new Dictionary<string, long> { ["heart"] = 0, ["up"] = 0, ["down"] = 0 };
+            var counts = new Dictionary<string, long>();
+            foreach (var t in AllowedReactions) counts[t] = 0;
             using (var c2 = conn.CreateCommand())
             {
                 c2.CommandText = "SELECT type, COUNT(*) FROM reactions WHERE message_id = $m GROUP BY type;";
@@ -497,6 +508,7 @@ public partial class Program
             {
                 id = row.Id,
                 username = row.Username,
+                url = row.UserId.StartsWith("gh:") ? "https://github.com/" + row.Username : "",
                 avatar = row.Avatar,
                 verified = row.Verified,
                 body = row.Body,
@@ -518,6 +530,15 @@ public partial class Program
     private static readonly Regex AllowedMessageChars = new Regex(
         @"^[\u0020-\u007E\u00A0-\u017F\u2000-\u206F\u20A0-\u20BF\n\r]+$",
         RegexOptions.Compiled);
+
+    // Safety-moderation models flag harmful content (hate, violence, sexual, ...)
+    // but not plain profanity, so block swear words directly (English + French).
+    private static readonly Regex ProfanityRegex = new Regex(
+        @"\b(fuck|shit|bitch|bastard|asshole|cunt|pussy|whore|slut|faggot|nigga|nigger|retard|merde|pute|connard|connasse|salope|enculé|batard)\w{0,3}\b",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    private static readonly HashSet<string> AllowedReactions = new HashSet<string>(StringComparer.Ordinal)
+    { "heart", "up", "down", "laugh", "wow", "sad", "angry", "check", "cross" };
 
     private static async Task<bool> IsFlaggedByMistral(string text)
     {
@@ -556,6 +577,7 @@ public partial class Program
         if (text.Length == 0) return Results.BadRequest(new { error = "Message is empty." });
         if (text.Length > 1000) return Results.BadRequest(new { error = "Message is too long (max 1000 characters)." });
         if (!AllowedMessageChars.IsMatch(text)) return Results.BadRequest(new { error = "Message contains unsupported characters." });
+        if (ProfanityRegex.IsMatch(text)) return Results.BadRequest(new { error = "Message contains inappropriate language." });
 
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
@@ -570,8 +592,9 @@ public partial class Program
         if (await IsFlaggedByMistral(text))
         {
             using var c = conn.CreateCommand();
-            c.CommandText = "INSERT INTO bans (user_id, until) VALUES ($u, datetime('now', '+15 minutes')) ON CONFLICT(user_id) DO UPDATE SET until = excluded.until;";
+            c.CommandText = "INSERT INTO bans (user_id, username, until) VALUES ($u, $n, datetime('now', '+15 minutes')) ON CONFLICT(user_id) DO UPDATE SET username = excluded.username, until = excluded.until;";
             c.Parameters.AddWithValue("$u", me.UserId);
+            c.Parameters.AddWithValue("$n", me.Username);
             c.ExecuteNonQuery();
             return Results.Json(new { error = "Message was rejected by moderation." }, statusCode: 403);
         }
@@ -607,7 +630,7 @@ public partial class Program
         try { body = await JsonDocument.ParseAsync(ctx.Request.Body); }
         catch { return Results.BadRequest(new { error = "Invalid request." }); }
         var type = body.RootElement.TryGetProperty("type", out var t) ? (t.GetString() ?? "") : "";
-        if (type != "heart" && type != "up" && type != "down")
+        if (!AllowedReactions.Contains(type))
             return Results.BadRequest(new { error = "Invalid reaction." });
 
         using var conn = new SqliteConnection(_connStr);
@@ -670,20 +693,59 @@ public partial class Program
         using var conn = new SqliteConnection(_connStr);
         conn.Open();
         string? authorId = null;
+        string authorName = "";
         using (var c = conn.CreateCommand())
         {
-            c.CommandText = "SELECT user_id FROM messages WHERE id = $m;";
+            c.CommandText = "SELECT user_id, username FROM messages WHERE id = $m;";
             c.Parameters.AddWithValue("$m", id);
-            var v = c.ExecuteScalar();
-            if (v == null || v == DBNull.Value) return Results.NotFound();
-            authorId = (string)v;
+            using var r = c.ExecuteReader();
+            if (!r.Read()) return Results.NotFound();
+            authorId = r.GetString(0);
+            authorName = r.GetString(1);
         }
         using (var c = conn.CreateCommand())
         {
-            c.CommandText = "INSERT INTO bans (user_id, until) VALUES ($u, datetime('now', '+7 days')) ON CONFLICT(user_id) DO UPDATE SET until = excluded.until;";
+            c.CommandText = "INSERT INTO bans (user_id, username, until) VALUES ($u, $n, datetime('now', '+7 days')) ON CONFLICT(user_id) DO UPDATE SET username = excluded.username, until = excluded.until;";
             c.Parameters.AddWithValue("$u", authorId);
+            c.Parameters.AddWithValue("$n", authorName);
             c.ExecuteNonQuery();
         }
+        return Results.Ok(new { ok = true });
+    }
+
+    private static IResult HandleListBans(HttpContext ctx)
+    {
+        var me = GetSession(ctx);
+        if (me == null) return Results.Unauthorized();
+        if (!me.IsAdmin) return Results.Json(new { error = "Forbidden." }, statusCode: 403);
+        var list = new List<object>();
+        using var conn = new SqliteConnection(_connStr);
+        conn.Open();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT user_id, username, until FROM bans WHERE until > datetime('now') ORDER BY until ASC;";
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+            list.Add(new { user_id = r.GetString(0), username = r.GetString(1), until = r.GetString(2) });
+        ctx.Response.Headers.CacheControl = "no-store";
+        return Results.Ok(new { bans = list });
+    }
+
+    private static async Task<IResult> HandleUnban(HttpContext ctx)
+    {
+        var me = GetSession(ctx);
+        if (me == null) return Results.Unauthorized();
+        if (!me.IsAdmin) return Results.Json(new { error = "Forbidden." }, statusCode: 403);
+        JsonDocument body;
+        try { body = await JsonDocument.ParseAsync(ctx.Request.Body); }
+        catch { return Results.BadRequest(new { error = "Invalid request." }); }
+        var userId = body.RootElement.TryGetProperty("user_id", out var u) ? (u.GetString() ?? "") : "";
+        if (string.IsNullOrEmpty(userId)) return Results.BadRequest(new { error = "Missing user_id." });
+        using var conn = new SqliteConnection(_connStr);
+        conn.Open();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "DELETE FROM bans WHERE user_id = $u;";
+        cmd.Parameters.AddWithValue("$u", userId);
+        cmd.ExecuteNonQuery();
         return Results.Ok(new { ok = true });
     }
 }
