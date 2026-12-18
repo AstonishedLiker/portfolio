@@ -22,7 +22,7 @@ Technologies I work with, drawn from the projects I've built and the things I've
 # Experience
 
 {{< project name="Ministry for Europe and Foreign Affairs" logo="marianne.svg" logoCorner="true" status="historical" statusLabel="Observational internship" tagline="June 2025" >}}
-I did a one-month observational internship at the Ministry for Europe and Foreign Affairs in June 2025, on-site in Nantes. I observed IT operations and digital infrastructure in a governmental context and gained insight into how secure internal systems are managed.
+I did a two-week observational internship at the Ministry for Europe and Foreign Affairs in June 2025, on-site in Nantes, France. I observed IT operations and digital infrastructure in a governmental context and gained insight into how secure internal systems are managed.
 {{< /project >}}
 
 {{< project name="OpenAC" logo="openac.png" logoCorner="true" status="historical" statusLabel="Freelance contract" tagline="November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
@@ -38,7 +38,7 @@ OpenAC neutralized all forms of cheating during the first two months after launc
 {{< /project >}}
 
 {{< project name="Carrefour" logo="carrefour.png" logoCorner="true" status="historical" statusLabel="Observational internship" tagline="February 2024" >}}
-I did a one-month observational internship at Carrefour in February 2024, on-site in Nantes. I observed daily retail operations, interacted with customers, and learned how a local business operates, including teamwork and customer-facing responsibilities.
+I did a one-week observational internship at Carrefour in February 2024, on-site in Nantes. I observed daily retail operations, interacted with customers, and learned how a local business operates, including teamwork and customer-facing responsibilities.
 {{< /project >}}
 
 # Education

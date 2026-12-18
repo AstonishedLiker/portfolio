@@ -369,6 +369,16 @@
       container.style.animation = "";
     }
 
+    function absolutizeUrls(root, base) {
+      var els = root.querySelectorAll("[src], a[href]");
+      Array.prototype.forEach.call(els, function (el) {
+        var attr = el.hasAttribute("src") ? "src" : "href";
+        var val = el.getAttribute(attr);
+        if (!val || /^(https?:|data:|mailto:|tel:|#|\/)/i.test(val)) return;
+        try { el.setAttribute(attr, new URL(val, base).href); } catch (e) {}
+      });
+    }
+
     function load(url, push, scrollY) {
       container.classList.add("page-exit");
       Promise.all([
@@ -382,6 +392,7 @@
         var newMain = doc.querySelector("main.container");
         if (!newMain) throw new Error("no main");
         container.innerHTML = newMain.innerHTML;
+        absolutizeUrls(container, url);
         updateHead(doc);
         if (push) history.pushState({ scrollY: 0 }, "", url);
         reinitPage();
@@ -416,36 +427,84 @@
     });
   }
 
-  /* ---------- Mobile tooltip positioning (X centered, Y follows pill) ---------- */
-  function initTooltipPosition() {
+  /* ---------- Mobile tooltips (shared element on <body>, JS-positioned) ---------- */
+  function initMobileTooltip() {
     var mq = window.matchMedia("(max-width: 640px)");
-    function place(el) {
+    var canHover = window.matchMedia("(hover: hover)").matches;
+    var tip = document.createElement("div");
+    tip.id = "mtooltip";
+    tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+    var active = null;
+
+    function show(el) {
       if (!mq.matches) return;
+      var text = el.getAttribute("data-tooltip");
+      if (!text) return;
+      active = el;
+      tip.textContent = text;
+      tip.classList.add("show");
       var r = el.getBoundingClientRect();
       var gap = 10;
       var vh = window.innerHeight;
+      var th = tip.offsetHeight;
+      var top;
       if (r.top + r.height / 2 > vh / 2) {
-        el.style.setProperty("--tt-y", (r.top - gap) + "px");
-        el.style.setProperty("--tt-ty", "-100%");
+        top = r.top - gap - th;
+        if (top < 8) top = r.bottom + gap;
       } else {
-        el.style.setProperty("--tt-y", (r.bottom + gap) + "px");
-        el.style.setProperty("--tt-ty", "0%");
+        top = r.bottom + gap;
+        if (top + th > vh - 8) top = Math.max(8, r.top - gap - th);
       }
+      tip.style.top = Math.max(8, top) + "px";
     }
-    ["pointerover", "pointerdown", "focusin"].forEach(function (evt) {
-      document.addEventListener(evt, function (e) {
-        var t = e.target;
-        var el = t && t.closest ? t.closest(".skill-pill") : null;
-        if (el) place(el);
-      }, { passive: true });
-    });
+
+    function hide() {
+      active = null;
+      tip.classList.remove("show");
+    }
+
+    function target(e) {
+      var t = e.target;
+      return t && t.closest ? t.closest("[data-tooltip]") : null;
+    }
+
+    if (canHover) {
+      document.addEventListener("pointerover", function (e) {
+        var el = target(e);
+        if (el) show(el);
+      });
+      document.addEventListener("pointerout", function (e) {
+        var el = target(e);
+        if (el && el === active) hide();
+      });
+      document.addEventListener("focusin", function (e) {
+        var el = target(e);
+        if (el) show(el);
+      });
+      document.addEventListener("focusout", hide);
+    } else {
+      document.addEventListener("click", function (e) {
+        if (!mq.matches) return;
+        var el = target(e);
+        if (el && el.classList.contains("skill-pill")) {
+          if (active === el && tip.classList.contains("show")) hide();
+          else show(el);
+        } else {
+          hide();
+        }
+      });
+    }
+    window.addEventListener("scroll", function () {
+      if (mq.matches) hide();
+    }, { passive: true });
   }
 
   /* ---------- Init ---------- */
   function boot() {
     initGrid();
     initRouter();
-    initTooltipPosition();
+    initMobileTooltip();
     reinitPage();
   }
 

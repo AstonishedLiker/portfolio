@@ -676,43 +676,41 @@ a.card:hover {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Mobile tooltips use a shared #mtooltip element appended to <body> and
+   positioned by JS, so they are unaffected by the page-transition transform
+   on .container (which would otherwise break position:fixed inside it). */
+#mtooltip {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 2rem);
+  width: max-content;
+  box-sizing: border-box;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 8px 24px oklch(0 0 0 / 14%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  z-index: 200;
+}
+
+#mtooltip.show {
+  opacity: 1;
+}
+
 @media (max-width: 640px) {
-  .skill-pill::after {
-    position: fixed;
-    left: 50%;
-    right: auto;
-    top: var(--tt-y, 50vh);
-    bottom: auto;
-    max-width: calc(100vw - 2rem);
-    width: max-content;
-    text-align: center;
-    transform: translateX(-50%) translateY(var(--tt-ty, -50%));
-  }
-
-  .skill-pill:hover::after,
-  .skill-pill:focus-visible::after,
-  .skill-pill:focus::after {
-    opacity: 1;
-    transform: translateX(-50%) translateY(var(--tt-ty, -50%));
-  }
-
+  .skill-pill::after,
   .dock-item::after {
-    position: fixed;
-    left: 50%;
-    right: auto;
-    top: auto;
-    bottom: 5rem;
-    max-width: calc(100vw - 2rem);
-    white-space: normal;
-    text-align: center;
-    transform: translateX(-50%) translateY(4px);
-  }
-
-  .dock-item:hover::after,
-  .dock-item:focus-visible::after,
-  .dock-item:focus::after {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    display: none;
   }
 }
 
