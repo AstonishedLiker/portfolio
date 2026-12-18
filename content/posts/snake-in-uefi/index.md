@@ -1,5 +1,6 @@
 +++
 title = "Snake in... UEFI?"
+iconEmoji = "🐍"
 description = "Writing a game that runs before any operating system exists sounds complicated, obscure, and wildly impractical. So why would anyone bother? A deep dive into UEFI development with EDK II, from the boot process and toolchain setup to debugging with LLDB, graphics with GOP, and a fully playable Snake game on real hardware."
 date = "2026-02-08T23:53:21.000+01:00"
 lastmod = "2026-03-22T01:58:58.000+01:00"

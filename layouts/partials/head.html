@@ -9,7 +9,7 @@
 {{- if .IsHome -}}
   {{- $title = site.Title -}}
 {{- else -}}
-  {{- $title = printf "%s · %s" .Title site.Title -}}
+  {{- $title = printf "%s :: %s" .Title site.Title -}}
 {{- end -}}
 {{- $image := "og-image.png" -}}
 {{- if .Params.image -}}

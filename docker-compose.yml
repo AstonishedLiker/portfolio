@@ -25,6 +25,9 @@ services:
       # Not needed when proxied same-origin through web; set to your site URL
       # if you expose the counter directly on its own domain.
       ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-*}
+      GEOIP_DB_PATH: /app/GeoLite2-Country.mmdb
+      # Internal URL of the frontend sitemap, used to keep "top pages" limited to real pages.
+      SITEMAP_URL: ${SITEMAP_URL:-http://web/sitemap.xml}
     volumes:
       - counter-data:/data
     expose:

@@ -1,0 +1,7 @@
+{{- $icon := .Params.icon -}}
+{{- $emoji := .Params.iconEmoji -}}
+{{- if $emoji -}}
+<span class="post-icon post-icon-emoji" aria-hidden="true">{{ $emoji }}</span>
+{{- else if $icon -}}
+<span class="post-icon" aria-hidden="true">{{ partial "lucide.html" (dict "name" $icon) }}</span>
+{{- end -}}

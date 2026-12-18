@@ -1,0 +1,27 @@
+{{ define "main" }}
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+      <p class="hero-subtitle">{{ . }}</p>
+    {{- end }}
+  </header>
+
+  {{- $pages := .RegularPages -}}
+  {{- if $pages }}
+    <div class="post-list">
+      {{- range $pages.ByDate.Reverse }}
+        {{- partial "post-item.html" . -}}
+      {{- end }}
+    </div>
+  {{- end }}
+
+  {{- if .Content }}
+    <section class="writing-archive">
+      <h2>Writing</h2>
+      <p class="writing-note">Older articles and posts, kept for historical purposes rather than as current guidance.</p>
+      <div class="writing-archive-body">
+        {{ .Content }}
+      </div>
+    </section>
+  {{- end }}
+{{ end }}

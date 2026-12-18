@@ -21,32 +21,10 @@ Technologies I work with, drawn from the projects I've built and the things I've
 
 # Experience
 
-{{< project name="OpenAC" logo="openac.png" status="historical" statusLabel="Freelance contract" tagline="Anti-Cheat Engineer · 4Flow · Remote · November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
-I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. I developed and implemented **OpenAC**, a proprietary anti-cheat system written in Luau for the Roblox experience *Da Hood*, at age 16. It was a real production deployment, and I was responsible for the anti-cheat itself.
+{{< project name="OpenAC" logo="openac.png" status="historical" statusLabel="Freelance contract" tagline="November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
+I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. I developed and implemented **OpenAC**, a proprietary anti-cheat system written in Luau for the Roblox experience [Da Hood](https://www.roblox.com/games/2788229376/Da-Hood), at age 16. It was a real production deployment, and I was responsible for the anti-cheat itself.
 
 OpenAC neutralized all forms of cheating during the first two months after launch and kept the game fair.
 {{< /project >}}
-
-# Writing
-
-I've published technical articles and tutorials on the [Roblox DevForum](https://devforum.roblox.com/u/hexadecimalliker/summary), and my posts turned into sustained technical discussions with other developers. I stopped posting because of recent actions taken by Roblox.
-
-Some of these are old and reflect what I knew at the time; I keep them up to show how I've evolved.
-
-{{< writing title="Securing your anticheat: Common bad practices, and how powerful are exploiters" url="https://devforum.roblox.com/t/securing-your-anticheat-common-bad-practices-and-how-powerful-are-exploiters-guide-on-handshakes/2519952" date="2023" label="Historical" >}}
-I wrote a deep dive into handshakes and the common bad practices I kept seeing in anticheats, and how powerful exploiters really are. People told me it was detailed and helpful.
-{{< /writing >}}
-
-{{< writing title="Anticheat Methods" url="https://devforum.roblox.com/t/anticheat-methods/2662072" label="Historical" >}}
-An early overview of anticheat methods that I wrote at age 13. I've learned a lot since, through UEFI, obfuscation, and other work.
-{{< /writing >}}
-
-{{< writing title="Detect __namecall Hooks, RSpy, and Android-Based Exploits" url="https://devforum.roblox.com/t/detect-namecall-hooks-rspy-and-android-based-exploits/3810681" >}}
-My guide to detecting __namecall hooks, RSpy, and Android-based exploits.
-{{< /writing >}}
-
-{{< writing title="PSA: Why You Should NEVER Use math.random for RNG-based rewards" url="https://devforum.roblox.com/t/psa-why-you-should-never-use-mathrandom-for-rng-based-rewards/3795980" >}}
-A PSA I wrote about why you should never use `math.random` for RNG-based rewards.
-{{< /writing >}}
 
 <a style="display: none" rel="me" href="https://mastodon.social/@alexis_lecam">Mastodon</a>

@@ -7,10 +7,10 @@
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
         {{- end }}
         {{- if and (not .Lastmod.IsZero) (ne .Lastmod .Date) }}
-          <span>· updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>
+          <span>:: updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>
         {{- end }}
         {{- if .Params.readingtime }}
-          <span>· {{ .ReadingTime }} min read</span>
+          <span>:: {{ .ReadingTime }} min read</span>
         {{- end }}
         {{- partial "view-counter.html" . -}}
       </div>

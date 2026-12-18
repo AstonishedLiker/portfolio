@@ -4,10 +4,12 @@
   {{- range $skills }}
     <span class="skill-pill" data-tooltip="{{ .desc }}" tabindex="0">
       <span class="skill-icon-wrap">
-        {{- if .local }}
-          <img src="{{ printf "icons/%s" .local | relURL }}" alt="{{ .name }} logo" loading="lazy" class="skill-icon">
+        {{- if .inline }}
+          <span class="skill-icon-inline{{ if .big }} skill-icon-lg{{ end }}">{{ partial (printf "icons/svg/%s.html" .inline) . }}</span>
+        {{- else if .local }}
+          <img src="{{ printf "icons/%s" .local | relURL }}" alt="{{ .name }} logo" loading="lazy" class="skill-icon{{ if .big }} skill-icon-lg{{ end }}">
         {{- else }}
-          <img src="https://cdn.simpleicons.org/{{ .icon }}" alt="{{ .name }} logo" loading="lazy" class="skill-icon" onerror="this.onerror=null;this.style.display='none';">
+          <img src="https://cdn.simpleicons.org/{{ .icon }}" alt="{{ .name }} logo" loading="lazy" class="skill-icon{{ if .big }} skill-icon-lg{{ end }}" onerror="this.onerror=null;this.style.display='none';">
         {{- end }}
       </span>
       <span class="skill-name">{{ .name }}</span>

@@ -61,8 +61,8 @@
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    var squareSize = 3;
-    var gridGap = 3;
+    var squareSize = 6;
+    var gridGap = 4;
     var cols = 0;
     var rows = 0;
     var squares = [];
@@ -198,14 +198,102 @@
       .then(showCount);
   }
 
+  /* ---------- Email reveal (anti-scraper) ---------- */
+  function initEmailReveal() {
+    var wraps = document.querySelectorAll("[data-email-reveal]");
+    Array.prototype.forEach.call(wraps, function (wrap) {
+      var btn = wrap.querySelector("[data-email-btn]");
+      var val = wrap.querySelector("[data-email-value]");
+      if (!btn || !val) return;
+      btn.addEventListener("click", function () {
+        var u = wrap.getAttribute("data-u") || "";
+        var d = wrap.getAttribute("data-d") || "";
+        var addr = u + "@" + d;
+        val.textContent = addr;
+        val.href = "mailto:" + addr;
+        val.hidden = false;
+        btn.style.display = "none";
+      });
+    });
+  }
+
+  /* ---------- GitHub stats (no API key, cached for a day) ---------- */
+  function initGithubStats() {
+    var tiles = document.querySelectorAll("[data-github]");
+    Array.prototype.forEach.call(tiles, function (tile) {
+      var user = tile.getAttribute("data-github-user");
+      var statsEl = tile.querySelector("[data-github-stats]");
+      if (!user || !statsEl) return;
+      var cacheKey = "ghstats:" + user;
+      var DAY = 24 * 3600 * 1000;
+
+      function render(data) {
+        var r = tile.querySelector("[data-gh-repos]");
+        var s = tile.querySelector("[data-gh-stars]");
+        var f = tile.querySelector("[data-gh-followers]");
+        if (r) r.textContent = data.repos;
+        if (s) s.textContent = data.stars;
+        if (f) f.textContent = data.followers;
+        statsEl.hidden = false;
+      }
+
+      try {
+        var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+        if (cached && cached.t && Date.now() - cached.t < DAY && cached.d) {
+          render(cached.d);
+          return;
+        }
+      } catch (e) {}
+
+      var headers = { Accept: "application/vnd.github+json" };
+      fetch("https://api.github.com/users/" + encodeURIComponent(user), { headers: headers })
+        .then(function (res) {
+          if (!res.ok) throw new Error("user");
+          return res.json();
+        })
+        .then(function (u) {
+          return fetch(
+            "https://api.github.com/users/" + encodeURIComponent(user) + "/repos?per_page=100",
+            { headers: headers }
+          )
+            .then(function (res) {
+              if (!res.ok) throw new Error("repos");
+              return res.json();
+            })
+            .then(function (repos) {
+              var stars = 0;
+              (repos || []).forEach(function (rp) {
+                stars += rp.stargazers_count || 0;
+              });
+              var data = {
+                repos: u.public_repos,
+                stars: stars,
+                followers: u.followers
+              };
+              try {
+                localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), d: data }));
+              } catch (e) {}
+              render(data);
+            });
+        })
+        .catch(function () {
+          /* keep stats hidden on failure */
+        });
+    });
+  }
+
   /* ---------- Init ---------- */
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       initGrid();
       initCounter();
+      initEmailReveal();
+      initGithubStats();
     });
   } else {
     initGrid();
     initCounter();
+    initEmailReveal();
+    initGithubStats();
   }
 })();

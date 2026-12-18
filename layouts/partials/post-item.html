@@ -1,0 +1,18 @@
+<a href="{{ .RelPermalink }}" class="post-item">
+  <p class="post-item-title">
+    {{- partial "post-icon.html" . -}}
+    <span>{{ .Title }}</span>
+  </p>
+  {{- with .Description }}
+    <p class="post-item-desc">{{ . }}</p>
+  {{- end }}
+  <div class="post-item-meta">
+    {{- if not .Date.IsZero }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    {{- end }}
+    {{- with .Params.tags }}
+      <span>::</span>
+      <span>{{ delimit . ", " }}</span>
+    {{- end }}
+  </div>
+</a>

@@ -70,8 +70,14 @@ enableRobotsTXT = true
     desc = "I write most of my firmware in C, like SnakePkg and VariableStatusPkg. It's what I reach for when I'm close to the metal."
 
   [[params.skills]]
+    name = "C#"
+    local = "csharp.svg"
+    desc = "I write C# for projects like Hydronium, which is entirely written in C#."
+
+  [[params.skills]]
     name = "UEFI / EDK II"
     local = "uefi.svg"
+    big = true
     desc = "I build UEFI applications and poke at the boot process with EDK II. SnakePkg and VariableStatusPkg both run on it."
 
   [[params.skills]]
@@ -80,14 +86,24 @@ enableRobotsTXT = true
     desc = "I use Python for tooling and automation, from firmware-analysis helpers to Discograph. It's my go-to for quick scripts."
 
   [[params.skills]]
+    name = "Mistral"
+    icon = "mistralai"
+    desc = "I've built a private project on Mistral and its API, and I use it for AI tasks and general help with my work."
+
+  [[params.skills]]
     name = "Luau"
     icon = "luau"
     desc = "I write Luau for my Roblox projects like Solder, HyperText, and OpenAC. Most of my Roblox work is in Luau."
 
   [[params.skills]]
+    name = "Lua"
+    icon = "lua"
+    desc = "The language Luau is derived from. I use it for tooling and small embedded scripts."
+
+  [[params.skills]]
     name = "Linux"
-    icon = "linux"
-    desc = "I daily-drive Linux for reversing and self-hosting. GoDebian and my own services run on it."
+    inline = "linux"
+    desc = "I daily-drive Linux on my ThinkPad X260, and I host this website and my other services on my Alienware M15 R2 home server. I've also ported Linux to hardware like the GoPro."
 
   [[params.skills]]
     name = "Gitea"

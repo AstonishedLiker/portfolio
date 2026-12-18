@@ -2,14 +2,14 @@
   <p>
     &copy; {{ now.Format "2006" }} {{ site.Params.author.name }}
     {{- with site.Params.footerLinks }}
-      {{- range . }} · <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
+      {{- range . }} :: <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
       {{- end }}
     {{- end }}
-    · <a href="{{ site.Params.statsUrl | default "/stats" }}"{{ if strings.HasPrefix (site.Params.statsUrl | default "/stats") "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>Statistics</a>
+    :: <a href="{{ site.Params.statsUrl | default "/stats" }}"{{ if strings.HasPrefix (site.Params.statsUrl | default "/stats") "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>Statistics</a>
   </p>
   <p>
     Posts licensed under
     <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>
-    · Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>
+    :: Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>
   </p>
 </footer>
