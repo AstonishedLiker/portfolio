@@ -37,7 +37,7 @@ I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, rem
 OpenAC neutralized all forms of cheating during the first two months after launch and kept the game fair.
 {{< /project >}}
 
-{{< project name="Carrefour" emoji="🛒" status="historical" statusLabel="Observational internship" tagline="February 2024" >}}
+{{< project name="Carrefour" logo="carrefour.png" status="historical" statusLabel="Observational internship" tagline="February 2024" >}}
 I did a one-month observational internship at Carrefour in February 2024, on-site in Nantes. I observed daily retail operations, interacted with customers, and learned how a local business operates, including teamwork and customer-facing responsibilities.
 {{< /project >}}
 
