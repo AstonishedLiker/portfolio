@@ -467,8 +467,8 @@ public class Program
               .empty{color:var(--muted-foreground);font-family:var(--font-sans);}
               .stats-bar{height:0.5rem;background:var(--muted);border-radius:9999px;overflow:hidden;}
               .stats-bar-fill{height:100%;background:var(--primary);border-radius:9999px;}
-              .chart{display:flex;align-items:flex-end;gap:4px;height:10rem;margin:1rem 0;padding-top:1rem;}
-              .chart-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;}
+              .chart{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:10rem;margin:1rem 0;padding-top:1rem;}
+              .chart-col{flex:1;max-width:2.5rem;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;}
               .chart-bar{width:100%;background:var(--primary);border-radius:4px 4px 0 0;min-height:2px;opacity:0.85;}
               .chart-col:hover .chart-bar{opacity:1;}
               .chart-label{font-size:0.6rem;color:var(--muted-foreground);font-family:var(--font-mono);}
