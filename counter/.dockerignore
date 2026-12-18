@@ -1,0 +1,8 @@
+bin/
+obj/
+counter.db
+counter.db-*
+*.db
+*.db-shm
+*.db-wal
+.vs/

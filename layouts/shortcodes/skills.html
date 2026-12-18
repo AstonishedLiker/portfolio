@@ -1,0 +1,24 @@
+{{- $skills := site.Params.skills -}}
+{{- if $skills }}
+<div class="skills-grid">
+  {{- range $skills }}
+    <div class="skill-item" title="{{ .name }}">
+      {{- if .local }}
+        <img src="{{ printf "icons/%s" .local | relURL }}"
+             alt="{{ .name }} logo"
+             loading="lazy"
+             width="32"
+             height="32">
+      {{- else }}
+        <img src="https://cdn.simpleicons.org/{{ .icon }}/{{ $.Site.Params.skillIconColor | default "62a0ea" }}"
+             alt="{{ .name }} logo"
+             loading="lazy"
+             width="32"
+             height="32"
+             onerror="this.onerror=null;this.style.display='none';">
+      {{- end }}
+      <span>{{ .name }}</span>
+    </div>
+  {{- end }}
+</div>
+{{- end }}

@@ -1,0 +1,39 @@
+{{- $current := .RelPermalink -}}
+<div class="dock-wrapper">
+  <nav class="dock" aria-label="Main navigation">
+    {{- range site.Menus.main }}
+      {{- $url := .URL | relURL -}}
+      {{- $active := eq $current $url -}}
+      {{- if ne $current "/" -}}
+        {{- $active = or $active (strings.HasPrefix $current $url) -}}
+      {{- end -}}
+      <a href="{{ $url }}"
+         class="dock-item{{ if $active }} active{{ end }}"
+         data-tooltip="{{ .Name }}"
+         aria-label="{{ .Name }}"
+         {{- if strings.HasPrefix .URL "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        {{- partial (printf "icons/%s.html" .Identifier) . -}}
+      </a>
+    {{- end }}
+    <div class="dock-separator" role="none"></div>
+    {{- range site.Params.social }}
+      <a href="{{ .url }}"
+         class="dock-item"
+         data-tooltip="{{ .name }}"
+         aria-label="{{ .name }}"
+         target="_blank"
+         rel="noopener noreferrer">
+        {{- partial (printf "icons/%s.html" .icon) . -}}
+      </a>
+    {{- end }}
+    <div class="dock-separator" role="none"></div>
+    <button class="dock-item"
+            data-tooltip="Toggle theme"
+            aria-label="Toggle theme"
+            onclick="window.__toggleTheme()"
+            type="button">
+      <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+      <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+    </button>
+  </nav>
+</div>

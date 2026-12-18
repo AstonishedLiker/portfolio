@@ -1,0 +1,35 @@
+{{- $name := .Get "name" -}}
+{{- $emoji := .Get "emoji" -}}
+{{- $url := .Get "url" -}}
+{{- $status := .Get "status" -}}
+{{- $statusLabel := .Get "statusLabel" -}}
+{{- $tagline := .Get "tagline" -}}
+{{- $tags := .Get "tags" -}}
+<div class="card">
+  <p class="card-title">
+    {{- with $emoji }}<span class="emoji">{{ . }}</span>{{ end -}}
+    {{- if $url -}}
+      <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>
+    {{- else -}}
+      {{ $name }}
+    {{- end -}}
+  </p>
+  {{- with $tagline }}
+    <p class="card-description">{{ . }}</p>
+  {{- end }}
+  {{- if or $status $tags }}
+    <div class="card-tags">
+      {{- with $status }}
+        <span class="tag status-{{ . }}">{{ $statusLabel | default . }}</span>
+      {{- end }}
+      {{- with $tags }}
+        {{- range (split . ",") }}
+          <span class="tag">{{ strings.TrimSpace . }}</span>
+        {{- end }}
+      {{- end }}
+    </div>
+  {{- end }}
+  {{- with .Inner }}
+    <div class="card-body" style="margin-top:0.6rem">{{ . | markdownify }}</div>
+  {{- end }}
+</div>

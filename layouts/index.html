@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <section class="hero">
+    <h1>{{ site.Params.author.name }}</h1>
+    <p class="hero-subtitle">{{ site.Params.subtitle }}</p>
+    <div style="margin-top:0.75rem">{{- partial "view-counter.html" . -}}</div>
+  </section>
+
+  <article class="post-content">
+    {{ .Content }}
+  </article>
+{{ end }}

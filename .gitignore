@@ -1,2 +1,10 @@
-public
+public/
+resources/
 .hugo_build.lock
+counter/bin/
+counter/obj/
+counter/counter.db
+counter/counter.db-*
+*.db
+*.db-shm
+*.db-wal

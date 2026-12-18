@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode | default "en" }}">
+  <head>
+    {{- partial "head.html" . -}}
+  </head>
+  <body>
+    <div class="grid-bg" id="grid-bg" aria-hidden="true"></div>
+    <main class="container">
+      {{- block "main" . }}{{- end }}
+      {{- partial "footer.html" . -}}
+    </main>
+    {{- partial "dock.html" . -}}
+    {{- $js := resources.Get "js/main.js" | js.Build | resources.Minify -}}
+    <script src="{{ $js.RelPermalink }}" defer></script>
+  </body>
+</html>

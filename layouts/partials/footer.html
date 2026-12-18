@@ -1,17 +1,14 @@
 <footer class="footer">
-  <div class="footer__inner">
-      <div class="copyright copyright--user">
-        <p>{{ $.Site.Copyright | safeHTML }} :: <a href="https://github.com/AstonishedLiker/portfolio?tab=readme-ov-file#license">OSS Licenses</a></p>
-      </div>
-  </div>
+  <p>
+    &copy; {{ now.Format "2006" }} {{ site.Params.author.name }}
+    {{- with site.Params.footerLinks }}
+      {{- range . }} · <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
+      {{- end }}
+    {{- end }}
+  </p>
+  <p>
+    Posts licensed under
+    <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a>
+    · Built with <a href="https://gohugo.io/" target="_blank" rel="noopener noreferrer">Hugo</a>
+  </p>
 </footer>
-
-{{ $menu := resources.Get "js/menu.js" | js.Build }}
-{{ $cp := resources.Get "js/code.js" | js.Build }}
-
-{{ $bundle := slice $menu $cp | resources.Concat "bundle.js" | resources.Minify }}
-
-<script type="text/javascript" src="{{ $bundle.RelPermalink }}"></script>
-
-<!-- Extended footer section-->
-{{ partial "extended_footer.html" . }}

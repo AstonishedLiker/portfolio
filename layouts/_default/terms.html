@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <header class="post-header">
+    <h1>{{ .Title }}</h1>
+  </header>
+  <div class="card-tags" style="margin:1.5rem 0">
+    {{- range .Pages }}
+      <a href="{{ .RelPermalink }}" class="tag" style="font-size:0.9rem;padding:0.4rem 0.9rem">{{ .Title }}</a>
+    {{- end }}
+  </div>
+{{ end }}

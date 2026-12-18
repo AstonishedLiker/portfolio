@@ -1,63 +1,144 @@
 baseURL = 'https://hexaliker.fr/'
 languageCode = 'en-US'
-title = "Alexis' Portfolio"
-theme = "terminal"
-copyright = """
-© 2026 Alexis Lecam :: Posts licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>
-"""
+title = "Alexis Lecam"
+copyright = ""
+
+enableRobotsTXT = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  page = ["HTML"]
+  section = ["HTML", "RSS"]
 
 [markup.highlight]
   noClasses = false
 
-[params]
-  contentTypeName = "posts"
-
-  showMenuItems = 4
-  showLanguageSelector = false
-  fullWidthTheme = false
-  centerTheme = true
-
-  autoCover = true
-  showLastUpdated = true
-  readingTime = true
-
-  subtitle = "My awesome portfolio!"
-  owner = "Alexis Lecam"
-  menuMore = "Show more"
-  readMore = "Read more"
-  readOtherPosts = "Read other awesome posts"
-  newerPosts = "Newer posts"
-  olderPosts = "Older posts"
-  missingContentMessage = "Here be dragons!"
-  missingBackButtonLabel = "Back to home page"
-  minuteReadingTime = "minute read"
-  words = "words"
-
 [markup.goldmark.renderer]
   unsafe = true
 
-[params.logo]
-  logoText = "Alexis Lecam"
-  logoHomeLink = "/"
+[params]
+  description = "Alexis Lecam's personal portfolio: firmware, UEFI, obfuscation, and cybersecurity research."
+  subtitle = "Firmware · UEFI · Obfuscation · Cybersecurity"
+  skillIconColor = "62a0ea"
+  # View counter: set enableCounter=true when the counter backend is deployed.
+  # counterEndpoint empty = same-origin (nginx proxies /api to the counter).
+  # counterEndpoint set to an absolute URL = separately-hosted counter (CORS).
+  enableCounter = false
+  counterEndpoint = ""
 
-[caches]
-  [caches.images]
-    dir = ':cacheDir/images'
+  [params.author]
+    name = "Alexis Lecam"
+    jobTitle = "Cybersecurity researcher & firmware developer"
+    knowsAbout = ["UEFI", "EDK II", "Firmware", "Cybersecurity", "Obfuscation", "C", "Python", "Luau", "Reverse Engineering"]
+    sameAs = [
+      "https://github.com/AstonishedLiker",
+      "https://www.linkedin.com/in/alexis-lecam-fr",
+      "https://devforum.roblox.com/u/hexadecimalliker/summary"
+    ]
+
+  [[params.social]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/AstonishedLiker"
+
+  [[params.social]]
+    name = "LinkedIn"
+    icon = "linkedin"
+    url = "https://www.linkedin.com/in/alexis-lecam-fr"
+
+  [[params.social]]
+    name = "Email"
+    icon = "email"
+    url = "mailto:alexis.lecam@hexaliker.fr"
+
+  [[params.social]]
+    name = "RSS"
+    icon = "rss"
+    url = "/index.xml"
+
+  [[params.footerLinks]]
+    name = "OSS Licenses"
+    url = "https://github.com/AstonishedLiker/portfolio?tab=readme-ov-file#license"
+
+  [[params.footerLinks]]
+    name = "Statistics"
+    url = "/stats/"
+
+  # Skills: derived from evidence in projects & writing.
+  # icon = Simple Icons slug served via cdn.simpleicons.org
+  # local = self-hosted SVG in static/icons/ (for skills without a Simple Icons slug)
+  [[params.skills]]
+    name = "C"
+    icon = "c"
+
+  [[params.skills]]
+    name = "UEFI / EDK II"
+    local = "uefi.svg"
+
+  [[params.skills]]
+    name = "Python"
+    icon = "python"
+
+  [[params.skills]]
+    name = "Luau"
+    icon = "luau"
+
+  [[params.skills]]
+    name = "Linux"
+    icon = "linux"
+
+  [[params.skills]]
+    name = "Gitea"
+    icon = "gitea"
+
+  [[params.skills]]
+    name = "Git"
+    icon = "git"
+
+  [[params.skills]]
+    name = "Docker"
+    icon = "docker"
+
+  [[params.skills]]
+    name = "QEMU"
+    icon = "qemu"
+
+  [[params.skills]]
+    name = "LLDB"
+    icon = "llvm"
+
+  [[params.skills]]
+    name = "ARM"
+    icon = "arm"
 
 [menu]
   [[menu.main]]
-    identifier = "about"
-    name = ":: About"
+    identifier = "home"
+    name = "Home"
     url = "/"
+    weight = 1
+
   [[menu.main]]
     identifier = "posts"
-    name = ":: Posts"
-    url = "/posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 2
+
   [[menu.main]]
     identifier = "projects"
-    name = ":: Projects"
-    url = "/projects"
+    name = "Projects"
+    url = "/projects/"
+    weight = 3
+
   [[menu.main]]
     identifier = "contact"
-    name = ":: Contact"
-    url = "/contact"
+    name = "Contact"
+    url = "/contact/"
+    weight = 4
+
+[taxonomies]
+  tag = "tags"
+
+[sitemap]
+  changeFreq = "weekly"
+  priority = 0.5

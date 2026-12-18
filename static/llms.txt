@@ -1,0 +1,82 @@
+# Alexis Lecam
+
+> My personal portfolio. I'm a French cybersecurity engineer and firmware
+> developer, focused on UEFI firmware, EDK II, obfuscation, reverse
+> engineering, and security research.
+
+This file is a concise, machine-readable summary of my site for reference
+use. It is not a grant of permission to train AI models on this content
+(see /robots.txt: ai-train=no, use=reference).
+
+## Identity
+
+- Name: Alexis Lecam
+- Site: https://hexaliker.fr/
+- GitHub: https://github.com/AstonishedLiker
+- LinkedIn: https://www.linkedin.com/in/alexis-lecam-fr
+- DevForum: https://devforum.roblox.com/u/hexadecimalliker/summary
+- Contact: https://hexaliker.fr/contact/
+
+## Current status
+
+- I'm pursuing a CPGE pathway (MP2I/MPI) aiming for a Master II through a
+  Grande École route, then high-impact security research and development.
+- I build self-hosted, AI-assisted firmware-analysis tooling.
+- I stopped posting on the Roblox DevForum because of recent actions taken
+  by Roblox.
+
+## Projects
+
+- [Hypervyse](https://github.com/AstonishedLiker/Hypervyse) (experimental):
+  I'm building a modular hypervisor framework targeting UEFI firmware with
+  Evann Borde. Stack: EDK II, C, Python, Buildroot.
+- [SnakePkg](https://github.com/AstonishedLiker/SnakePkg) (active):
+  I built the Snake game as a native UEFI application. Stack: EDK II, C,
+  GOP, HII. Debugged in QEMU with LLDB and ran on real hardware.
+  Article: https://hexaliker.fr/posts/snake-in-uefi/
+- [VariableStatusPkg](https://github.com/AstonishedLiker/VariableStatusPkg)
+  (v1.0.0): I wrote a tool to inspect arbitrary UEFI variables (existence,
+  size, attributes, locking) via EDKII_VARIABLE_POLICY_PROTOCOL, with a
+  write-probe fallback. Stack: C, EDK II.
+- [Solder](https://github.com/1suite/Solder) (v1.0.0): I built a Luau
+  bundler for Roblox models. Stack: Luau, Lune, Pesde.
+- GoDebian (in progress): I'm reverse-engineering a GoPro HERO7 Silver
+  (APQ8053) and running Debian 13 armhf on it.
+- [Discograph](https://github.com/AstonishedLiker/discograph) (in progress):
+  I'm building interactive NetworkX graphs from ReviewDB data with async
+  crawling and Louvain community detection. It maps relationships between
+  people, so I handle privacy and consent carefully.
+- [OneObfuscator](https://obfuscator.fr) (in progress): I'm building a
+  proprietary Luau obfuscator for legitimate educational use.
+- [HyperText](https://github.com/AstonishedLiker/HyperText): I wrote a Luau
+  library for safely manipulating Roblox RichText.
+- [NaiveBruteforcer](https://github.com/AstonishedLiker/NaiveBruteforcer)
+  (PoC): an educational C# proof of concept I wrote about a 31-bit PCG32 seed.
+- [france-ioi-bot](https://github.com/AstonishedLiker/france-ioi-bot) (PoC):
+  an educational Python proof of concept I wrote for local France-IOI
+  automation.
+- [githunt](https://github.com/AstonishedLiker/githunt) (in progress): my
+  advanced git intelligence analysis engine, in Python.
+- SecureLuaVirtualMachine (historical): an early Luau controlled-execution
+  experiment of mine. Unmaintained; I don't recommend depending on it.
+
+## Experience
+
+- OpenAC, Anti-Cheat Engineer (freelance contract, 4Flow, remote,
+  November 2024 to February 2025): I developed and implemented OpenAC, a
+  proprietary Luau anti-cheat for the Roblox experience "Da Hood", at age 16.
+
+## Writing
+
+- Articles and posts: https://hexaliker.fr/posts/
+- Roblox DevForum publications: https://devforum.roblox.com/u/hexadecimalliker/summary
+
+## Licenses
+
+- Source code (this site's code): MIT
+- Posts and creative content (content/): CC BY-NC-ND 4.0
+- Built with Hugo (Apache-2.0).
+
+## Last verified
+
+- 2026-12-18

@@ -1,0 +1,15 @@
+{{- $title := .Get "title" -}}
+{{- $url := .Get "url" -}}
+{{- $date := .Get "date" -}}
+{{- $label := .Get "label" -}}
+{{- $labelStatus := .Get "labelStatus" | default "historical" -}}
+<a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="card">
+  <p class="card-title" style="margin-bottom:0.35rem">{{ $title }}</p>
+  <div class="card-tags" style="margin-top:0">
+    {{- with $date }}<span class="tag">{{ . }}</span>{{ end }}
+    {{- with $label }}<span class="tag status-{{ $labelStatus }}">{{ . }}</span>{{ end }}
+  </div>
+  {{- with .Inner }}
+    <div class="card-body" style="margin-top:0.6rem;color:var(--muted-foreground)">{{ . | markdownify }}</div>
+  {{- end }}
+</a>

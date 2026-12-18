@@ -1,0 +1,37 @@
+{{ define "main" }}
+  <article>
+    <header class="post-header">
+      <h1>{{ .Title }}</h1>
+      <div class="post-meta">
+        {{- if not .Date.IsZero }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        {{- end }}
+        {{- if and (not .Lastmod.IsZero) (ne .Lastmod .Date) }}
+          <span>· updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></span>
+        {{- end }}
+        {{- if .Params.readingtime }}
+          <span>· {{ .ReadingTime }} min read</span>
+        {{- end }}
+        {{- partial "view-counter.html" . -}}
+      </div>
+      {{- with .Params.tags }}
+        <div class="card-tags" style="margin-top:0.75rem">
+          {{- range . }}
+            <a href="{{ "tags/" | relURL }}{{ . | urlize }}" class="tag">{{ . }}</a>
+          {{- end }}
+        </div>
+      {{- end }}
+    </header>
+
+    {{- if .Params.toc }}
+      <details class="toc">
+        <summary>Table of contents</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{- end }}
+
+    <div class="post-content">
+      {{ .Content }}
+    </div>
+  </article>
+{{ end }}

@@ -1,9 +1,8 @@
 +++
 title = "Contact"
+description = "Get in touch with Alexis Lecam: SimpleX Chat, Matrix, email, or Signal."
 readingtime = false
 +++
-
-![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fhexaliker.fr%2Fcontact&label=views+%28day+%2F+all+time%29&icon=eye-fill&color=%2362a0ea&message=&style=for-the-badge&tz=UTC)
 
 ## If you wish to contact me, you can do so on:
 
@@ -16,3 +15,4 @@ readingtime = false
 
 - **GitHub:** [`AstonishedLiker`](https://github.com/AstonishedLiker)
 - **LinkedIn:** [`in/alexis-lecam-fr`](https://linkedin.com/in/alexis-lecam-fr)
+- **DevForum:** [`hexadecimalliker`](https://devforum.roblox.com/u/hexadecimalliker/summary)
