@@ -21,21 +21,34 @@ Technologies I work with, drawn from the projects I've built and the things I've
 
 # Experience
 
+{{< project name="Ministry for Europe and Foreign Affairs" emoji="🏛️" status="historical" statusLabel="Observational internship" tagline="June 2025" >}}
+I did a one-month observational internship at the Ministry for Europe and Foreign Affairs in June 2025, on-site in Nantes. I observed IT operations and digital infrastructure in a governmental context and gained insight into how secure internal systems are managed.
+{{< /project >}}
+
 {{< project name="OpenAC" logo="openac.png" status="historical" statusLabel="Freelance contract" tagline="November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
 I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. I developed and implemented **OpenAC**, a proprietary anti-cheat system written in Luau for the Roblox experience [Da Hood](https://www.roblox.com/games/2788229376/Da-Hood), at age 16. It was a real production deployment, and I was responsible for the anti-cheat itself.
 
 <div class="card-metrics">
   <div class="card-metric"><span class="card-metric-value">100K+</span><span class="card-metric-label">cheating attempts detected</span></div>
   <div class="card-metric"><span class="card-metric-value">1/10s</span><span class="card-metric-label">detection rate, at least</span></div>
+  <div class="card-metric"><span class="card-metric-value">4K</span><span class="card-metric-label">concurrent players (CCU) on Da Hood</span></div>
 </div>
 
 OpenAC neutralized all forms of cheating during the first two months after launch and kept the game fair.
 {{< /project >}}
 
+{{< project name="Carrefour" emoji="🛒" status="historical" statusLabel="Observational internship" tagline="February 2024" >}}
+I did a one-month observational internship at Carrefour in February 2024, on-site in Nantes. I observed daily retail operations, interacted with customers, and learned how a local business operates, including teamwork and customer-facing responsibilities.
+{{< /project >}}
+
 # Education
 
-{{< project name="Saint Félix-La Salle" logo="saint-felix.svg" url="https://stfelixlasalle.fr/" status="active" statusLabel="High School" tagline="General track" tags="Mathematics,NSI" >}}
-I'm in the general track at Saint Félix-La Salle High School. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI to head toward [MP2I](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles). I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
+{{< project name="Saint Félix-La Salle" logo="saint-felix.svg" url="https://stfelixlasalle.fr/" status="active" statusLabel="High School" tagline="September 2025 to July 2027" tags="Mathematics,NSI" >}}
+I'm in the general track at Saint Félix-La Salle High School, where I'm preparing my baccalauréat. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI. I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
+{{< /project >}}
+
+{{< project name="Externat des Enfants Nantais" logo="externat.webp" status="historical" statusLabel="Middle School" tagline="Grade 8 and grade 9" >}}
+I went to Externat des Enfants Nantais Middle School during grade 8 and grade 9, where I earned the highest honors at the Diplôme National du Brevet, the French middle school diploma.
 {{< /project >}}
 
 <a style="display: none" rel="me" href="https://mastodon.social/@alexis_lecam">Mastodon</a>
