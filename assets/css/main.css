@@ -343,9 +343,9 @@ a.card:hover {
 }
 
 .card-logo {
-  height: 1.5rem;
+  height: 1.1rem;
   width: auto;
-  max-width: 6rem;
+  max-width: 5rem;
   object-fit: contain;
   border: none;
   border-radius: 0.25rem;
@@ -358,9 +358,9 @@ a.card:hover {
 }
 
 .card-title-image {
-  height: 2.25rem;
+  height: 1.3rem;
   width: auto;
-  max-width: 12rem;
+  max-width: 9rem;
   object-fit: contain;
   border: none;
   border-radius: 0.35rem;

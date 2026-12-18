@@ -1,0 +1,7 @@
+{{- $name := . -}}
+{{- $url := printf "icons/%s" $name | relURL -}}
+{{- with resources.Get (printf "icons/%s" $name) -}}
+  {{- $fp := . | resources.Fingerprint -}}
+  {{- $url = $fp.RelPermalink -}}
+{{- end -}}
+{{- return $url -}}

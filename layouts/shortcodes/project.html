@@ -11,12 +11,12 @@
   <p class="card-title">
     {{- if $titleImage -}}
       {{- if $url -}}
-        <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="card-title-image-link"><img src="{{ printf "icons/%s" $titleImage | relURL }}" alt="{{ $name }}" class="card-title-image" loading="lazy"></a>
+        <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="card-title-image-link"><img src="{{ partial "icon-url.html" $titleImage }}" alt="{{ $name }}" class="card-title-image" loading="lazy"></a>
       {{- else -}}
-        <img src="{{ printf "icons/%s" $titleImage | relURL }}" alt="{{ $name }}" class="card-title-image" loading="lazy">
+        <img src="{{ partial "icon-url.html" $titleImage }}" alt="{{ $name }}" class="card-title-image" loading="lazy">
       {{- end -}}
     {{- else -}}
-      {{- with $logo }}<img src="{{ printf "icons/%s" . | relURL }}" alt="{{ $name }} logo" class="card-logo" loading="lazy">{{ end -}}
+      {{- with $logo }}<img src="{{ partial "icon-url.html" . }}" alt="{{ $name }} logo" class="card-logo" loading="lazy">{{ end -}}
       {{- with $emoji }}<span class="emoji">{{ . }}</span>{{ end -}}
       {{- if $url -}}
         <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ $name }}</a>
