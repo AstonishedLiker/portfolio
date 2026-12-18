@@ -10,7 +10,7 @@ using Microsoft.Data.Sqlite;
 // a bundled GeoLite2 database). IP addresses are used transiently for the
 // country lookup and are never stored or logged.
 
-public class Program
+public partial class Program
 {
     private static string _connStr = "counter.db";
     private static DatabaseReader? _geoip = null;
@@ -76,6 +76,7 @@ public class Program
             cmd.ExecuteNonQuery();
             EnsureColumn(conn, "hits", "country_iso", "TEXT NOT NULL DEFAULT ''");
             EnsureColumn(conn, "hits", "country_name", "TEXT NOT NULL DEFAULT ''");
+            InitGuestbookDb(conn);
         }
 
         app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
@@ -83,6 +84,7 @@ public class Program
         app.MapGet("/api/count", HandleCount);
         app.MapGet("/api/stats", () => Results.Ok(BuildStats()));
         app.MapGet("/stats", () => Results.Content(RenderStatsPage(BuildStats()), "text/html; charset=utf-8"));
+        MapGuestbookRoutes(app);
 
         app.Run();
     }

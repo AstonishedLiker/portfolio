@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Firmware, security, and systems projects by Alexis Lecam: UEFI applications, hypervisors, obfuscation tooling, and more."
+description = "Firmware, security, and systems projects I've built: UEFI applications, hypervisors, obfuscation tooling, and more."
 readingtime = false
 +++
 

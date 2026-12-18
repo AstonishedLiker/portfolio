@@ -335,6 +335,7 @@
     initGithubStats();
     updateDockActive();
     spaceCornerLogos();
+    initGuestbook();
   }
 
   function initRouter() {
@@ -429,6 +430,7 @@
       var url;
       try { url = new URL(a.href, window.location.href); } catch (err) { return; }
       if (url.origin !== window.location.origin) return;
+      if (url.pathname.indexOf("/api/") === 0) return; // auth/API endpoints: full navigation
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
       e.preventDefault();
       try { history.replaceState({ scrollY: window.scrollY }, "", window.location.href); } catch (err) {}
@@ -567,6 +569,162 @@
       if (a && a === active) hide();
     });
     window.addEventListener("scroll", hide, { passive: true });
+  }
+
+  /* ---------- Guestbook ---------- */
+  function initGuestbook() {
+    var root = document.querySelector("[data-guestbook]");
+    if (!root) return;
+    var authEl = root.querySelector("[data-gb-auth]");
+    var form = root.querySelector("[data-gb-form]");
+    var input = root.querySelector("[data-gb-input]");
+    var countEl = root.querySelector("[data-gb-count]");
+    var errorEl = root.querySelector("[data-gb-error]");
+    var listEl = root.querySelector("[data-gb-list]");
+    var emptyEl = root.querySelector("[data-gb-empty]");
+    var ownerLink = root.querySelector("[data-gb-owner-login]");
+    var me = null;
+
+    function api(path, opts) {
+      opts = opts || {};
+      opts.credentials = "same-origin";
+      if (opts.body && !opts.headers) opts.headers = { "Content-Type": "application/json" };
+      return fetch(path, opts).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (data) {
+          return { status: r.status, data: data };
+        });
+      });
+    }
+
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    function verifiedBadge() {
+      var b = el("span", "gb-verified");
+      b.setAttribute("title", "Verified");
+      b.setAttribute("data-tooltip", "Verified");
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="var(--card)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      return b;
+    }
+
+    function renderAuth() {
+      authEl.innerHTML = "";
+      if (me) {
+        var wrap = el("span", "gb-user");
+        wrap.appendChild(el("span", null, "Signed in as "));
+        wrap.appendChild(el("strong", null, me.username));
+        if (me.isAdmin) wrap.appendChild(verifiedBadge());
+        var out = el("button", "gb-btn gb-btn-sm", "Sign out");
+        out.type = "button";
+        out.addEventListener("click", function () {
+          api("/api/auth/logout", { method: "POST", body: "{}" }).then(function () {
+            me = null;
+            renderAuth();
+            loadMessages();
+          });
+        });
+        authEl.appendChild(wrap);
+        authEl.appendChild(out);
+        form.hidden = false;
+      } else {
+        var a = el("a", "gb-btn", "Sign in with GitHub");
+        a.href = "/api/auth/github/login";
+        authEl.appendChild(a);
+        form.hidden = true;
+      }
+      if (ownerLink && ownerLink.parentNode) ownerLink.parentNode.hidden = !!(me && me.isAdmin);
+    }
+
+    var REACTIONS = { heart: "\u2764\uFE0F", up: "\uD83D\uDC4D", down: "\uD83D\uDC4E" };
+
+    function timeAgo(created) {
+      var t = new Date(created.replace(" ", "T") + "Z").getTime();
+      var s = Math.max(1, Math.floor((Date.now() - t) / 1000));
+      if (s < 60) return s + "s ago";
+      var m = Math.floor(s / 60);
+      if (m < 60) return m + "m ago";
+      var h = Math.floor(m / 60);
+      if (h < 24) return h + "h ago";
+      var d = Math.floor(h / 24);
+      if (d < 30) return d + "d ago";
+      return new Date(t).toLocaleDateString();
+    }
+
+    function renderMessages(messages) {
+      listEl.innerHTML = "";
+      emptyEl.hidden = messages.length > 0;
+      messages.forEach(function (m) {
+        var item = el("div", "gb-message");
+        var head = el("div", "gb-message-head");
+        var nameWrap = el("span", "gb-name-wrap");
+        nameWrap.appendChild(el("span", "gb-name", m.username));
+        if (m.verified) nameWrap.appendChild(verifiedBadge());
+        head.appendChild(nameWrap);
+        head.appendChild(el("span", "gb-time", timeAgo(m.created)));
+        if (me && me.isAdmin) {
+          var del = el("button", "gb-del", "Delete");
+          del.type = "button";
+          del.addEventListener("click", function () {
+            api("/api/guestbook/messages/" + m.id, { method: "DELETE" }).then(function () { loadMessages(); });
+          });
+          head.appendChild(del);
+        }
+        item.appendChild(head);
+        item.appendChild(el("div", "gb-body", m.body));
+        var react = el("div", "gb-reactions");
+        Object.keys(REACTIONS).forEach(function (type) {
+          var active = m.mine.indexOf(type) >= 0;
+          var btn = el("button", "gb-react" + (active ? " active" : ""));
+          btn.type = "button";
+          if (!me) btn.setAttribute("title", "Sign in to react");
+          btn.appendChild(el("span", "gb-react-emoji", REACTIONS[type]));
+          btn.appendChild(el("span", "gb-react-count", String(m.reactions[type] || 0)));
+          btn.addEventListener("click", function () {
+            if (!me) return;
+            api("/api/guestbook/messages/" + m.id + "/react", { method: "POST", body: JSON.stringify({ type: type }) })
+              .then(function () { loadMessages(); });
+          });
+          react.appendChild(btn);
+        });
+        item.appendChild(react);
+        listEl.appendChild(item);
+      });
+    }
+
+    function loadMessages() {
+      return api("/api/guestbook/messages").then(function (res) {
+        renderMessages(res.data.messages || []);
+      });
+    }
+
+    input.addEventListener("input", function () {
+      countEl.textContent = input.value.length + " / 1000";
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorEl.hidden = true;
+      api("/api/guestbook/messages", { method: "POST", body: JSON.stringify({ body: input.value }) }).then(function (res) {
+        if (res.status === 200) {
+          input.value = "";
+          countEl.textContent = "0 / 1000";
+          loadMessages();
+        } else {
+          errorEl.textContent = res.data.error || "Could not post your message.";
+          errorEl.hidden = false;
+        }
+      });
+    });
+
+    api("/api/auth/me").then(function (res) {
+      me = res.data.user || null;
+      renderAuth();
+      loadMessages();
+    });
   }
 
   /* ---------- Init ---------- */

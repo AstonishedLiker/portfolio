@@ -1,6 +1,6 @@
 +++
 title = "Posts"
-description = "Articles, notes, and older writing by Alexis Lecam."
+description = "Articles, notes, and older writing that I've written."
 readingtime = false
 +++
 

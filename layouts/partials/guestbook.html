@@ -1,0 +1,20 @@
+<section class="guestbook" id="guestbook" data-guestbook>
+  <h1>Guestbook</h1>
+  <p class="gb-sub">Leave a message or react to one. Sign in with GitHub to post.</p>
+
+  <div class="gb-auth" data-gb-auth></div>
+
+  <form class="gb-form" data-gb-form hidden>
+    <textarea class="gb-input" data-gb-input maxlength="1000" rows="3" placeholder="Write a message..."></textarea>
+    <div class="gb-form-row">
+      <span class="gb-count" data-gb-count>0 / 1000</span>
+      <button class="gb-btn" type="submit">Post</button>
+    </div>
+    <p class="gb-error" data-gb-error hidden></p>
+  </form>
+
+  <div class="gb-list" data-gb-list></div>
+  <p class="gb-empty" data-gb-empty hidden>No messages yet. Be the first to sign the guestbook.</p>
+
+  <p class="gb-footer"><a class="gb-owner-link" href="/api/auth/pocket/login" data-gb-owner-login>Owner sign in</a></p>
+</section>
