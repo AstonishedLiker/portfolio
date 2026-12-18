@@ -9,7 +9,7 @@ A selection of things I've built or I'm building. I list selected projects rathe
 ## Featured
 
 {{< project name="Hypervyse" emoji="🧪" url="https://github.com/AstonishedLiker/Hypervyse" status="experimental" statusLabel="Experimental" tagline="A modular hypervisor framework targeting UEFI firmware." tags="EDK II,C,Python,Buildroot" >}}
-I'm building Hypervyse with **Evann Borde**, a modular hypervisor framework for UEFI firmware. It's still early and experimental, so I'm keeping the details light for now.
+I'm building Hypervyse with [Evann Borde](https://spxnso.fr/), a modular hypervisor framework for UEFI firmware. It's still early and experimental, so I'm keeping the details light for now.
 {{< /project >}}
 
 {{< project name="SnakePkg" emoji="🐍" url="https://github.com/AstonishedLiker/SnakePkg" status="active" statusLabel="Active" tagline="The classic Snake game reimagined as a UEFI application." tags="EDK II,C,GOP,HII,QEMU" >}}

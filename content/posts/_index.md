@@ -17,7 +17,7 @@ An early overview of Luau anticheat methods that I wrote at age 13. It turned in
 {{< /writing >}}
 
 {{< writing title="Detect __namecall Hooks, RSpy, and Android-Based Exploits" url="https://devforum.roblox.com/t/detect-namecall-hooks-rspy-and-android-based-exploits/3810681" label="Historical" >}}
-My guide to detecting __namecall hooks, RSpy, and Android-based exploits in Luau. The replies pushed back on the false-positive risk, which was fair, and it sparked good debate.
+My guide to detecting __namecall hooks, RSpy, and Android-based exploits in Luau. The replies mentioned the false-positive risk, and those remarks were appropriate. However, those methods did not generate false positives.
 {{< /writing >}}
 
 {{< writing title="PSA: Why You Should NEVER Use math.random for RNG-based rewards" url="https://devforum.roblox.com/t/psa-why-you-should-never-use-mathrandom-for-rng-based-rewards/3795980" label="Historical" >}}
