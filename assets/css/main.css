@@ -368,6 +368,20 @@ a.card:hover {
   display: block;
 }
 
+/* Inline school logo prefix in the About section. Height is fixed and width is
+   auto with object-fit: contain so the SVG keeps its aspect ratio and never
+   stretches (same fix as the UEFI skill icon). */
+.school-logo {
+  display: inline-block;
+  height: 1.5em;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 0.45em;
+  border: none;
+  border-radius: 0;
+}
+
 .card-description {
   color: var(--muted-foreground);
   font-size: 0.925rem;

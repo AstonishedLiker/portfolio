@@ -9,7 +9,7 @@ Driven by curiosity and precision, I'm deeply passionate about obfuscation, firm
 
 I started exploring security at 11, by dissecting how systems protect (and sometimes fail to protect) what lies beneath the surface.
 
-I'm in the general track at Saint-Félix La Salle High School. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI to head toward [MP2I](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles). I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
+<img src="/icons/saint-felix.svg" alt="Saint-Félix La Salle logo" class="school-logo">I'm in the general track at Saint-Félix La Salle High School. In première I took mathematics, physics, and NSI (computer science) as my specialty subjects, and in terminale I kept mathematics and NSI to head toward [MP2I](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles). I chose NSI because I was simply stronger in computer science than in physics and chemistry, and honestly, I don't like chemistry.
 
 I aim to pursue a Master II (recognized equivalent to an MSc.) through a [Grande École](https://en.wikipedia.org/wiki/Grande_%C3%A9cole) pathway after an intensive 2 (hopefully) year [MP2I](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles) & [MPI](https://fr.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_math%C3%A9matiques,_physique_et_informatique) [CPGE](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles) cycle, and eventually contribute to high-impact security research and development.
 
