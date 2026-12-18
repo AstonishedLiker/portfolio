@@ -124,12 +124,12 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  height: 14rem;
+  height: 16rem;
   overflow: hidden;
   z-index: 0;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, black, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+  mask-image: linear-gradient(to bottom, black 35%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent);
 }
 
 .grid-bg canvas {
