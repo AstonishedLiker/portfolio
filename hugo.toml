@@ -24,6 +24,7 @@ enableRobotsTXT = true
   # counterEndpoint set to an absolute URL = separately-hosted counter (CORS).
   enableCounter = false
   counterEndpoint = ""
+  statsUrl = "/stats"
 
   [params.author]
     name = "Alexis Lecam"
@@ -58,10 +59,6 @@ enableRobotsTXT = true
   [[params.footerLinks]]
     name = "OSS Licenses"
     url = "https://github.com/AstonishedLiker/portfolio?tab=readme-ov-file#license"
-
-  [[params.footerLinks]]
-    name = "Statistics"
-    url = "/stats"
 
   # Skills: how and where I use each one.
   # icon = Simple Icons slug (original brand color via cdn.simpleicons.org)

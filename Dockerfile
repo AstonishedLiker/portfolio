@@ -3,6 +3,8 @@ FROM debian:bookworm-slim AS build
 
 ARG HUGO_VERSION=0.155.3
 ARG BASE_URL=https://hexaliker.fr/
+ARG COUNTER_ENDPOINT=""
+ARG STATS_URL="/stats"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl ca-certificates tar \
@@ -15,8 +17,12 @@ RUN curl -sLJO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSI
 WORKDIR /src
 COPY . .
 
-# Enable the view counter for this deployment (same-origin via nginx proxy).
-RUN HUGO_PARAMS_ENABLECOUNTER=true hugo --gc --minify --baseURL "${BASE_URL}"
+# Enable the view counter. COUNTER_ENDPOINT empty = same-origin (nginx proxy);
+# set to an absolute URL = separately-hosted backend (CORS).
+RUN HUGO_PARAMS_ENABLECOUNTER=true \
+    HUGO_PARAMS_COUNTERENDPOINT="${COUNTER_ENDPOINT}" \
+    HUGO_PARAMS_STATSURL="${STATS_URL}" \
+    hugo --gc --minify --baseURL "${BASE_URL}"
 
 # ---- Runtime stage: serve via nginx ----
 FROM nginx:alpine

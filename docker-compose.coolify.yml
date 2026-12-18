@@ -1,0 +1,37 @@
+# Coolify preview deployment (preview.hexaliker.fr + preview-backend.hexaliker.fr).
+# One compose resource; Traefik routes each service by domain (set via
+# docker_compose_domains after the first deploy loads the compose file).
+# No host port publishing: Coolify/Traefik handles external routing.
+# Frontend calls the backend domain directly (CORS); backend allows the frontend origin.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_URL: ${BASE_URL:-https://preview.hexaliker.fr/}
+        COUNTER_ENDPOINT: ${COUNTER_ENDPOINT:-https://preview-backend.hexaliker.fr}
+        STATS_URL: ${STATS_URL:-https://preview-backend.hexaliker.fr/stats}
+    expose:
+      - "80"
+    depends_on:
+      - counter
+    restart: unless-stopped
+
+  counter:
+    build:
+      context: ./counter
+      dockerfile: Dockerfile
+    environment:
+      PORT: 8080
+      DATABASE_PATH: /data/counter.db
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-https://preview.hexaliker.fr}
+    volumes:
+      - counter-data:/data
+    expose:
+      - "8080"
+    restart: unless-stopped
+
+volumes:
+  counter-data:

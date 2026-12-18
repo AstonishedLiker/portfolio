@@ -5,6 +5,7 @@
       {{- range . }} · <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a>
       {{- end }}
     {{- end }}
+    · <a href="{{ site.Params.statsUrl | default "/stats" }}"{{ if strings.HasPrefix (site.Params.statsUrl | default "/stats") "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>Statistics</a>
   </p>
   <p>
     Posts licensed under
