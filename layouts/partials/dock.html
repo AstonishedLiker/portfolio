@@ -17,17 +17,19 @@
         {{- partial (printf "icons/%s.html" .Identifier) . -}}
       </a>
     {{- end }}
-    <div class="dock-separator" role="none"></div>
-    {{- range site.Params.social }}
-      <a href="{{ .url }}"
-         class="dock-item"
-         data-tooltip="{{ .name }}"
-         aria-label="{{ .name }}"
-         target="_blank"
-         rel="noopener noreferrer">
-        {{- partial (printf "icons/%s.html" .icon) . -}}
-      </a>
-    {{- end }}
+    <div class="dock-social">
+      <div class="dock-separator" role="none"></div>
+      {{- range site.Params.social }}
+        <a href="{{ .url }}"
+           class="dock-item"
+           data-tooltip="{{ .name }}"
+           aria-label="{{ .name }}"
+           target="_blank"
+           rel="noopener noreferrer">
+          {{- partial (printf "icons/%s.html" .icon) . -}}
+        </a>
+      {{- end }}
+    </div>
     <div class="dock-separator" role="none"></div>
     <button class="dock-item"
             data-tooltip="Toggle theme"

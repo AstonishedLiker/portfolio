@@ -10,7 +10,7 @@
       {{- partial "footer.html" . -}}
     </main>
     {{- partial "dock.html" . -}}
-    {{- $js := resources.Get "js/main.js" | js.Build | resources.Minify -}}
+    {{- $js := resources.Get "js/main.js" | js.Build | resources.Minify | resources.Fingerprint -}}
     <script src="{{ $js.RelPermalink }}" defer></script>
   </body>
 </html>

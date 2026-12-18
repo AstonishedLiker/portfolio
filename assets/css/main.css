@@ -743,6 +743,18 @@ a.card:hover {
   flex-shrink: 0;
 }
 
+/* Social icons wrapper: laid out inline on desktop, hidden on small screens
+   so the dock keeps only Home/Posts/Projects/Contact and the theme toggle. */
+.dock-social {
+  display: contents;
+}
+
+@media (max-width: 480px) {
+  .dock-social {
+    display: none;
+  }
+}
+
 /* Dock tooltip */
 .dock-item::after {
   content: attr(data-tooltip);
