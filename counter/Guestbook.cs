@@ -647,6 +647,7 @@ public partial class Program
             temperature = 1,
             max_tokens = 2048,
             top_p = 1,
+            reasoning_effort = "low",
             response_format = new
             {
                 type = "json_schema",
@@ -669,10 +670,36 @@ public partial class Program
             if (!root.TryGetProperty("choices", out var choices) || choices.ValueKind != JsonValueKind.Array || choices.GetArrayLength() == 0)
                 return null;
             var choice = choices[0];
-            if (!choice.TryGetProperty("message", out var message) ||
-                !message.TryGetProperty("content", out var content) || content.ValueKind != JsonValueKind.String)
+            if (choice.TryGetProperty("finish_reason", out var finishReason) &&
+                finishReason.ValueKind == JsonValueKind.String &&
+                (finishReason.GetString() == "length" || finishReason.GetString() == "content_filter"))
                 return null;
-            var contentText = content.GetString();
+            if (!choice.TryGetProperty("message", out var message) ||
+                !message.TryGetProperty("content", out var content))
+                return null;
+            string contentText;
+            if (content.ValueKind == JsonValueKind.String)
+            {
+                contentText = content.GetString() ?? "";
+            }
+            else if (content.ValueKind == JsonValueKind.Array)
+            {
+                var text = new StringBuilder();
+                foreach (var chunk in content.EnumerateArray())
+                {
+                    if (!chunk.TryGetProperty("type", out var chunkType) || chunkType.ValueKind != JsonValueKind.String)
+                        return null;
+                    if (chunkType.GetString() != "text") continue;
+                    if (!chunk.TryGetProperty("text", out var chunkText) || chunkText.ValueKind != JsonValueKind.String)
+                        return null;
+                    text.Append(chunkText.GetString());
+                }
+                contentText = text.ToString();
+            }
+            else
+            {
+                return null;
+            }
             if (string.IsNullOrWhiteSpace(contentText)) return null;
             using var moderationDoc = JsonDocument.Parse(contentText);
             var moderation = moderationDoc.RootElement;
@@ -704,7 +731,11 @@ public partial class Program
 
     private static async Task<ModerationResult?> ModerateWithMistral(string text, IReadOnlyList<string> context)
     {
-        if (string.IsNullOrEmpty(_mistralApiKey)) return null;
+        if (string.IsNullOrEmpty(_mistralApiKey))
+        {
+            Console.Error.WriteLine("Guestbook moderation is not configured.");
+            return null;
+        }
         try
         {
             using var req = new HttpRequestMessage(HttpMethod.Post, "https://api.mistral.ai/v1/chat/completions");
@@ -712,11 +743,23 @@ public partial class Program
             var payload = BuildModerationPayload(text, context);
             req.Content = new StringContent(payload, Encoding.UTF8, "application/json");
             using var resp = await _httpAuth.SendAsync(req);
-            if (!resp.IsSuccessStatusCode) return null;
+            if (!resp.IsSuccessStatusCode)
+            {
+                Console.Error.WriteLine($"Guestbook moderation returned HTTP {(int)resp.StatusCode}.");
+                return null;
+            }
             var body = await resp.Content.ReadAsStringAsync();
-            return ParseModerationResponse(body);
+            var result = ParseModerationResponse(body);
+            Console.Error.WriteLine(result == null
+                ? "Guestbook moderation response could not be parsed."
+                : $"Guestbook moderation response parsed. Flagged: {result.Flagged}.");
+            return result;
         }
-        catch { return null; }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"Guestbook moderation failed with {ex.GetType().Name}.");
+            return null;
+        }
     }
 
     private static async Task<IResult> HandlePostMessage(HttpContext ctx)
@@ -745,7 +788,9 @@ public partial class Program
         }
 
         var moderation = await ModerateWithMistral(text, GetModerationContext(conn));
-        if (moderation != null && moderation.Flagged)
+        if (moderation == null)
+            return Results.Json(new { error = "Moderation is temporarily unavailable. Please try again." }, statusCode: 503);
+        if (moderation.Flagged)
         {
             using var c = conn.CreateCommand();
             c.CommandText = "INSERT INTO bans (user_id, username, until, reason, details) VALUES ($u, $n, datetime('now', '+15 minutes'), $r, $d) ON CONFLICT(user_id) DO UPDATE SET username = excluded.username, until = excluded.until, reason = excluded.reason, details = excluded.details;";
