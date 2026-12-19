@@ -1,4 +1,4 @@
-# Content signals (see https://content-signals.org):
+# Content signals (see https://contentsignals.org):
 #   search=yes     : allow building a search index and showing search results
 #   ai-input=yes   : AI systems may read this content to answer questions about it
 #   ai-train=no    : do not train or fine-tune AI models on this content
