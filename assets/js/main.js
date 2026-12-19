@@ -491,6 +491,44 @@
     });
   }
 
+  function initTocScrollBlur() {
+    var blurredArticle = null;
+    var blurTimer = null;
+
+    function stopBlur() {
+      if (blurTimer) {
+        window.clearTimeout(blurTimer);
+        blurTimer = null;
+      }
+      if (blurredArticle) blurredArticle.classList.remove("toc-scrolling");
+      blurredArticle = null;
+    }
+
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented) return;
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var t = e.target;
+      var link = t && t.closest ? t.closest('.toc a[href^="#"]') : null;
+      if (!link) return;
+      var href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      var id = href.slice(1);
+      try { id = decodeURIComponent(id); } catch (err) {}
+      if (!document.getElementById(id)) return;
+      var article = link.closest("article");
+      if (!article || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      stopBlur();
+      blurredArticle = article;
+      void article.offsetWidth;
+      article.classList.add("toc-scrolling");
+      blurTimer = window.setTimeout(stopBlur, 600);
+    });
+
+    document.addEventListener("animationend", function (e) {
+      if (e.target === blurredArticle && e.animationName === "toc-scroll-blur") stopBlur();
+    });
+  }
+
   /* ---------- Mobile tooltips (shared element on <body>, JS-positioned) ---------- */
   function initMobileTooltip() {
     var mq = window.matchMedia("(max-width: 640px)");
@@ -917,6 +955,7 @@
   function boot() {
     initGrid();
     initRouter();
+    initTocScrollBlur();
     initMobileTooltip();
     initLinkHint();
     reinitPage();
