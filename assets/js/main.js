@@ -343,12 +343,18 @@
     if (!container) return;
     if (!window.fetch || !window.DOMParser || !window.history || !history.pushState) return;
     var navigationId = 0;
+    var currentUrl = window.location.href;
 
     window.addEventListener("pageshow", function (e) {
       if (e.persisted) {
         navigationId++;
+        currentUrl = window.location.href;
         container.classList.remove("page-exit");
       }
+    });
+
+    window.addEventListener("hashchange", function () {
+      currentUrl = window.location.href;
     });
 
     function delay(ms) {
@@ -427,7 +433,10 @@
         container.innerHTML = newMain.innerHTML;
         absolutizeUrls(container, url);
         updateHead(doc);
-        if (push) history.pushState({ scrollY: 0 }, "", url);
+        if (push) {
+          history.pushState({ scrollY: 0 }, "", url);
+          currentUrl = url;
+        }
         reinitPage();
         playEnter();
         window.scrollTo(0, typeof scrollY === "number" ? scrollY : 0);
@@ -457,7 +466,21 @@
 
     window.addEventListener("popstate", function (e) {
       var url;
-      try { url = new URL(window.location.href); } catch (err) { return; }
+      var previousUrl;
+      try {
+        url = new URL(window.location.href);
+        previousUrl = new URL(currentUrl);
+      } catch (err) { return; }
+      var hashOnly = previousUrl.origin === url.origin
+        && previousUrl.pathname === url.pathname
+        && previousUrl.search === url.search
+        && previousUrl.hash !== url.hash;
+      currentUrl = url.href;
+      if (hashOnly) {
+        navigationId++;
+        container.classList.remove("page-exit");
+        return;
+      }
       if (!isRoutablePage(url)) {
         navigationId++;
         window.location.reload();
