@@ -26,12 +26,12 @@ I did a two-week observational internship at the Ministry for Europe and Foreign
 {{< /project >}}
 
 {{< project name="OpenAC" logo="openac.png" logoCorner="true" status="historical" statusLabel="Freelance contract" tagline="November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
-I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. At age 15, I designed and implemented **OpenAC**, a proprietary anti-cheat system built with Luau and deployed in a live production environment. I was responsible for its detection and prevention logic, and the system was integrated into [Da Hood](https://www.roblox.com/games/2788229376/Da-Hood).
+I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. At age 15, I designed and implemented **OpenAC**, a proprietary anti-cheat system built with Luau and deployed in a live production environment. I was responsible for its detection and prevention logic.
 
 <div class="card-metrics">
   <div class="card-metric"><span class="card-metric-value">100K+</span><span class="card-metric-label">cheating attempts detected</span></div>
   <div class="card-metric"><span class="card-metric-value">1/10s</span><span class="card-metric-label">detection rate, at least</span></div>
-  <div class="card-metric"><span class="card-metric-value">4K+</span><span class="card-metric-label">concurrent players (CCU) on Da Hood</span></div>
+  <div class="card-metric"><span class="card-metric-value">4K+</span><span class="card-metric-label">concurrent players (CCU) in production</span></div>
 </div>
 
 OpenAC neutralized all forms of cheating during the first two months after launch and kept the game fair.
