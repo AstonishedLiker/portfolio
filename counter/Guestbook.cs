@@ -565,8 +565,8 @@ public partial class Program
         {
           "properties": {
             "details": {
-              "description": "A two-sentence long explanation of why the input message was flagged, quoting the inappropriate elements, but not why the reasons were selected; this field should be populated only when the message is flagged",
-              "type": "string"
+              "description": "A two-sentence long explanation of why the input message was flagged, quoting the inappropriate elements, but not why the reasons were selected; this field should be populated only when the message is flagged. Use null when the message is not flagged",
+              "type": ["string", "null"]
             },
             "flagged": {
               "description": "Whether the message was flagged for moderation",
@@ -590,12 +590,13 @@ public partial class Program
                 ],
                 "type": "string"
               },
-              "type": "array",
-              "uniqueItems": true
+              "type": "array"
             }
           },
           "required": [
-            "flagged"
+            "details",
+            "flagged",
+            "reasons"
           ],
           "additionalProperties": false,
           "title": "MessageModerationResponse",
@@ -721,26 +722,19 @@ public partial class Program
             }
             if (moderation.TryGetProperty("details", out var details))
             {
-                if (details.ValueKind != JsonValueKind.String) return null;
-                result.Details = details.GetString() ?? "";
+                if (details.ValueKind == JsonValueKind.Null)
+                {
+                    result.Details = "";
+                }
+                else
+                {
+                    if (details.ValueKind != JsonValueKind.String) return null;
+                    result.Details = details.GetString() ?? "";
+                }
             }
             return result;
         }
         catch { return null; }
-    }
-
-    private static string RedactModerationErrorPayload(string payload, string text, IReadOnlyList<string> context)
-    {
-        var sensitiveValues = new List<string> { _mistralApiKey, text };
-        sensitiveValues.AddRange(context);
-        foreach (var value in sensitiveValues.Where(value => !string.IsNullOrEmpty(value)).Distinct())
-        {
-            var serialized = JsonSerializer.Serialize(value);
-            var escaped = serialized.Substring(1, serialized.Length - 2);
-            payload = payload.Replace(value, "[redacted]", StringComparison.Ordinal);
-            payload = payload.Replace(escaped, "[redacted]", StringComparison.Ordinal);
-        }
-        return payload.Replace("\r", " ").Replace("\n", " ");
     }
 
     private static async Task<ModerationResult?> ModerateWithMistral(string text, IReadOnlyList<string> context)
@@ -759,9 +753,7 @@ public partial class Program
             using var resp = await _httpAuth.SendAsync(req);
             if (!resp.IsSuccessStatusCode)
             {
-                var errorPayload = await resp.Content.ReadAsStringAsync();
-                var redactedPayload = RedactModerationErrorPayload(errorPayload, text, context);
-                Console.Error.WriteLine($"Guestbook moderation returned HTTP {(int)resp.StatusCode}: {redactedPayload}");
+                Console.Error.WriteLine($"Guestbook moderation returned HTTP {(int)resp.StatusCode}.");
                 return null;
             }
             var body = await resp.Content.ReadAsStringAsync();
