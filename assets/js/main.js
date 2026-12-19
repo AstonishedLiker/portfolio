@@ -899,6 +899,17 @@
       });
     }
 
+    function banReasonText(b) {
+      var reason = (b.reason || "").split(",").map(function (part) {
+        return part.trim().replace(/_/g, " ");
+      }).filter(function (part) { return part.length > 0; }).join(", ");
+      var details = (b.details || "").trim();
+      if (!reason && !details) return "No reason recorded";
+      if (!reason) return details;
+      if (!details) return reason;
+      return reason + ": " + details;
+    }
+
     function loadBans() {
       var bansEl = root.querySelector("[data-gb-bans]");
       if (!bansEl) return;
@@ -912,6 +923,7 @@
         bans.forEach(function (b) {
           var row = el("div", "gb-ban-row");
           row.appendChild(el("span", "gb-ban-user", b.username || b.user_id));
+          row.appendChild(el("span", "gb-ban-reason", banReasonText(b)));
           row.appendChild(el("span", "gb-ban-until", "until " + b.until));
           var un = el("button", "gb-del", "Unban");
           un.type = "button";

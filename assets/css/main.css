@@ -1844,15 +1844,23 @@ a.contact-method:hover {
 .gb-ban-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   padding: 0.3rem 0;
   font-size: 0.85rem;
 }
 .gb-ban-user { font-weight: 600; }
+.gb-ban-reason {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+}
 .gb-ban-until {
   color: var(--muted-foreground);
   font-size: 0.78rem;
-  margin-right: auto;
+  margin-left: auto;
 }
 /* let the reaction picker wrap on small screens */
 .gb-picker {
