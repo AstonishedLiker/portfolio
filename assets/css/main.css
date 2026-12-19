@@ -905,6 +905,12 @@ a.card:hover {
   line-height: 1.35;
 }
 
+.showcase-item-title .emoji {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
 .showcase-item-description {
   display: -webkit-box;
   -webkit-line-clamp: 2;

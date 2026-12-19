@@ -12,13 +12,20 @@
         {{- $attrs := index . 1 -}}
         {{- $name := index (findRESubmatch `name="([^"]+)"` $attrs) 0 1 -}}
         {{- $tagline := index (findRESubmatch `tagline="([^"]+)"` $attrs) 0 1 -}}
+        {{- $emoji := "" -}}
+        {{- with findRESubmatch `emoji="([^"]+)"` $attrs -}}
+          {{- $emoji = index . 0 1 -}}
+        {{- end -}}
         {{- $url := "" -}}
         {{- with findRESubmatch `url="([^"]+)"` $attrs -}}
           {{- $url = index . 0 1 -}}
         {{- end -}}
         {{- $external := strings.HasPrefix $url "http" -}}
         <a class="showcase-item" href="{{ if $url }}{{ $url }}{{ else }}{{ "projects/" | relURL }}{{ end }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>
-          <span class="showcase-item-title">{{ $name }}</span>
+          <span class="showcase-item-title">
+            {{- with $emoji }}<span class="emoji" aria-hidden="true">{{ . }}</span>{{ end -}}
+            <span>{{ $name }}</span>
+          </span>
           <span class="showcase-item-description">{{ $tagline }}</span>
         </a>
       {{- end }}
