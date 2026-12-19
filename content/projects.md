@@ -4,7 +4,7 @@ description = "Firmware, security, and systems projects I've built: UEFI applica
 readingtime = false
 +++
 
-A selection of things I've built or I'm building. I list selected projects rather than every repository, and I skip bare forks and repos where I can't explain my own contribution.
+A selection of things I've built or I'm building. I list selected projects rather than every repository.
 
 ## Featured
 
