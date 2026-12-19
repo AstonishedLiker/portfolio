@@ -1009,7 +1009,7 @@ a.card:hover {
 }
 
 .toc-scrolling {
-  animation: toc-scroll-blur 550ms ease-in-out;
+  animation: toc-scroll-blur 300ms ease-in-out;
   will-change: filter;
 }
 
