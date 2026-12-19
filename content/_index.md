@@ -19,6 +19,8 @@ Technologies I work with, drawn from the projects I've built and the things I've
 
 {{< skills >}}
 
+{{< home-showcase >}}
+
 # Experience
 
 {{< project name="Ministry for Europe and Foreign Affairs" logo="marianne.svg" logoCorner="true" status="historical" statusLabel="Observational internship" tagline="June 2025" >}}

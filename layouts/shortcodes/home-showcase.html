@@ -1,0 +1,40 @@
+{{- $posts := where site.RegularPages "Section" "eq" "posts" -}}
+{{- $latestPosts := first 3 ($posts.ByDate.Reverse) -}}
+<div class="home-showcase">
+  <section class="showcase-group" aria-labelledby="showcase-projects">
+    <div class="showcase-header">
+      <h2 id="showcase-projects">Projects</h2>
+      <a class="showcase-more" href="{{ "projects/" | relURL }}">View more</a>
+    </div>
+    <div class="showcase-list">
+      {{- range site.Data.showcase.projects }}
+        <a class="showcase-item" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+          <span class="showcase-item-title">{{ .name }}</span>
+          <span class="showcase-item-description">{{ .description }}</span>
+        </a>
+      {{- end }}
+    </div>
+  </section>
+  <section class="showcase-group" aria-labelledby="showcase-posts">
+    <div class="showcase-header">
+      <h2 id="showcase-posts">Posts</h2>
+      <a class="showcase-more" href="{{ "posts/" | relURL }}">View more</a>
+    </div>
+    <div class="showcase-list">
+      {{- range $latestPosts }}
+        <a class="showcase-item" href="{{ .RelPermalink }}">
+          <span class="showcase-item-title">
+            {{- partial "post-icon.html" . -}}
+            <span>{{ .Title }}</span>
+          </span>
+          {{- with .Description }}
+            <span class="showcase-item-description">{{ . }}</span>
+          {{- end }}
+          {{- if not .Date.IsZero }}
+            <time class="showcase-item-meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          {{- end }}
+        </a>
+      {{- end }}
+    </div>
+  </section>
+</div>
