@@ -547,6 +547,7 @@ public partial class Program
         Default policy:
         - Allow politically-correct profanity by itself, including venting at situations, objects, products, or ideas.
         - Allow criticism, negative opinions, and robust debate about ideas, behavior, products, or institutions.
+        - Allow self-deprecating humor and playful self-labels about the author, including "nerd" and examples like "obfuscation nerd", when they do not target another person.
         - Use review for mild or ambiguous targeted rudeness when removal is not clearly justified.
         - Remove abuse, harassment, dehumanization, threats, doxxing, scams, malware, spam and unsupported allegations presented as fact.
         - Remove hate speech: slurs, attacks, dehumanization, exclusion, or calls for harm targeting people based on protected characteristics, including race, ethnicity, nationality, religion, caste, sex, gender identity, sexual orientation, disability, or age.
