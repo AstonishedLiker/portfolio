@@ -729,6 +729,20 @@ public partial class Program
         catch { return null; }
     }
 
+    private static string RedactModerationErrorPayload(string payload, string text, IReadOnlyList<string> context)
+    {
+        var sensitiveValues = new List<string> { _mistralApiKey, text };
+        sensitiveValues.AddRange(context);
+        foreach (var value in sensitiveValues.Where(value => !string.IsNullOrEmpty(value)).Distinct())
+        {
+            var serialized = JsonSerializer.Serialize(value);
+            var escaped = serialized.Substring(1, serialized.Length - 2);
+            payload = payload.Replace(value, "[redacted]", StringComparison.Ordinal);
+            payload = payload.Replace(escaped, "[redacted]", StringComparison.Ordinal);
+        }
+        return payload.Replace("\r", " ").Replace("\n", " ");
+    }
+
     private static async Task<ModerationResult?> ModerateWithMistral(string text, IReadOnlyList<string> context)
     {
         if (string.IsNullOrEmpty(_mistralApiKey))
@@ -745,7 +759,9 @@ public partial class Program
             using var resp = await _httpAuth.SendAsync(req);
             if (!resp.IsSuccessStatusCode)
             {
-                Console.Error.WriteLine($"Guestbook moderation returned HTTP {(int)resp.StatusCode}.");
+                var errorPayload = await resp.Content.ReadAsStringAsync();
+                var redactedPayload = RedactModerationErrorPayload(errorPayload, text, context);
+                Console.Error.WriteLine($"Guestbook moderation returned HTTP {(int)resp.StatusCode}: {redactedPayload}");
                 return null;
             }
             var body = await resp.Content.ReadAsStringAsync();
