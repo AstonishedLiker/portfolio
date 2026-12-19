@@ -17,12 +17,12 @@
   {{- end }}
 
   {{- if .Content }}
-    <section class="writing-archive">
-      <h2>Writing</h2>
+    <details class="writing-archive">
+      <summary>Older writing</summary>
       <p class="writing-note">Older articles and posts, kept for historical purposes rather than as current guidance.</p>
       <div class="writing-archive-body">
         {{ .Content }}
       </div>
-    </section>
+    </details>
   {{- end }}
 {{ end }}

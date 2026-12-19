@@ -1,0 +1,10 @@
+projects:
+  - name: "Hypervyse"
+    url: "https://github.com/AstonishedLiker/Hypervyse"
+    description: "A modular hypervisor framework targeting UEFI firmware."
+  - name: "SnakePkg"
+    url: "https://github.com/AstonishedLiker/SnakePkg"
+    description: "The classic Snake game reimagined as a UEFI application."
+  - name: "VariableStatusPkg"
+    url: "https://github.com/AstonishedLiker/VariableStatusPkg"
+    description: "Inspect arbitrary UEFI variables: existence, size, attributes, and locking."

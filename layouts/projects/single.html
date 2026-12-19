@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <article>
+    <header class="post-header">
+      <h1>{{ .Title }}</h1>
+      {{- with .Description }}
+        <p class="hero-subtitle">{{ . }}</p>
+      {{- end }}
+      <div style="margin-top:0.75rem">{{- partial "view-counter.html" . -}}</div>
+    </header>
+
+    <div class="post-content">
+      {{ .Content }}
+    </div>
+  </article>
+{{ end }}
