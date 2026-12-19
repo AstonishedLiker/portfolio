@@ -1002,6 +1002,21 @@ a.card:hover {
   color: var(--primary);
 }
 
+@keyframes toc-scroll-blur {
+  0% { filter: blur(0); }
+  35% { filter: blur(5px); }
+  100% { filter: blur(0); }
+}
+
+.toc-scrolling {
+  animation: toc-scroll-blur 550ms ease-in-out;
+  will-change: filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-scrolling { animation: none; }
+}
+
 /* ---------- Floating dock navigation ---------- */
 .dock-wrapper {
   position: fixed;
