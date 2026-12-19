@@ -521,7 +521,7 @@
       blurredArticle = article;
       void article.offsetWidth;
       article.classList.add("toc-scrolling");
-      blurTimer = window.setTimeout(stopBlur, 600);
+      blurTimer = window.setTimeout(stopBlur, 350);
     });
 
     document.addEventListener("animationend", function (e) {
