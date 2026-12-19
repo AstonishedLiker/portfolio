@@ -28,7 +28,7 @@ I did a two-week observational internship at the Ministry for Europe and Foreign
 {{< /project >}}
 
 {{< project name="OpenAC" logo="openac.png" logoCorner="true" status="historical" statusLabel="Freelance contract" tagline="November 2024 to February 2025" tags="Luau,Roblox,Anti-Cheat" >}}
-I worked as an Anti-Cheat Engineer for **4Flow** under a freelance contract, remote, for about four months. At age 15, I designed and implemented **OpenAC**, a proprietary anti-cheat system built with Luau and deployed in a live production environment. I was responsible for its detection and prevention logic.
+I worked as an Anti-Cheat Engineer for [4Flow](https://4flow.games/) under a freelance contract, remote, for about four months. At age 15, I designed and implemented **OpenAC**, a proprietary anti-cheat system built with Luau and deployed in a live production environment. I was responsible for its detection and prevention logic.
 
 <div class="card-metrics">
   <div class="card-metric"><span class="card-metric-value">100K+</span><span class="card-metric-label">cheating attempts detected</span></div>
