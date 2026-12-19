@@ -342,9 +342,13 @@
     var container = document.querySelector("main.container");
     if (!container) return;
     if (!window.fetch || !window.DOMParser || !window.history || !history.pushState) return;
+    var navigationId = 0;
 
     window.addEventListener("pageshow", function (e) {
-      if (e.persisted) container.classList.remove("page-exit");
+      if (e.persisted) {
+        navigationId++;
+        container.classList.remove("page-exit");
+      }
     });
 
     function delay(ms) {
@@ -394,7 +398,20 @@
       });
     }
 
+    function isRoutablePage(url) {
+      if (url.origin !== window.location.origin) return false;
+      if (url.pathname.indexOf("/api/") === 0) return false;
+      if (url.pathname === "/stats" || url.pathname.indexOf("/stats/") === 0) return false;
+      return true;
+    }
+
+    function shouldUseRouter(url) {
+      if (!isRoutablePage(url)) return false;
+      return url.pathname !== window.location.pathname || url.search !== window.location.search;
+    }
+
     function load(url, push, scrollY) {
+      var id = ++navigationId;
       container.classList.add("page-exit");
       Promise.all([
         fetch(url, { credentials: "same-origin" }).then(function (r) {
@@ -403,6 +420,7 @@
         }),
         delay(200)
       ]).then(function (res) {
+        if (id !== navigationId) return;
         var doc = new DOMParser().parseFromString(res[0], "text/html");
         var newMain = doc.querySelector("main.container");
         if (!newMain) throw new Error("no main");
@@ -414,7 +432,9 @@
         playEnter();
         window.scrollTo(0, typeof scrollY === "number" ? scrollY : 0);
       }).catch(function () {
-        window.location.href = url;
+        if (id !== navigationId) return;
+        if (push) window.location.href = url;
+        else window.location.reload();
       });
     }
 
@@ -429,17 +449,22 @@
       if (!href || href.charAt(0) === "#") return;
       var url;
       try { url = new URL(a.href, window.location.href); } catch (err) { return; }
-      if (url.origin !== window.location.origin) return;
-      if (url.pathname.indexOf("/api/") === 0) return; // auth/API endpoints: full navigation
-      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+      if (!shouldUseRouter(url)) return;
       e.preventDefault();
       try { history.replaceState({ scrollY: window.scrollY }, "", window.location.href); } catch (err) {}
       load(url.href, true, 0);
     });
 
     window.addEventListener("popstate", function (e) {
+      var url;
+      try { url = new URL(window.location.href); } catch (err) { return; }
+      if (!isRoutablePage(url)) {
+        navigationId++;
+        window.location.reload();
+        return;
+      }
       var y = e.state && typeof e.state.scrollY === "number" ? e.state.scrollY : 0;
-      load(window.location.href, false, y);
+      load(url.href, false, y);
     });
   }
 
