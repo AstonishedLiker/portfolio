@@ -9,9 +9,7 @@ Driven by curiosity and precision, I'm deeply passionate about obfuscation, firm
 
 I started exploring security at 11, by dissecting how systems protect (and sometimes fail to protect) what lies beneath the surface.
 
-I aim to pursue a Master II (recognized equivalent to an MSc.) through a [Grande École](https://en.wikipedia.org/wiki/Grande_%C3%A9cole) pathway after an intensive 2 (hopefully) year [MP2I](https://fr.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_math%C3%A9matiques,_physique,_ing%C3%A9nierie_et_informatique) & [MPI](https://fr.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_math%C3%A9matiques,_physique_et_informatique) [CPGE](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles) cycle, and eventually contribute to high-impact security research and development.
-
-Check out [obfuscator.fr](https://obfuscator.fr), an upcoming Luau obfuscator!
+I aim to pursue a [_diplôme d'ingénieur_ (≈ Master of Engineering)](https://en.wikipedia.org/wiki/Dipl%C3%B4me_d%27Ing%C3%A9nieur) through a [_Grande École_](https://en.wikipedia.org/wiki/Grande_%C3%A9cole) after an intensive 2 (hopefully) year [_MP2I_](https://fr.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_math%C3%A9matiques,_physique,_ing%C3%A9nierie_et_informatique) & [_MPI_](https://fr.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_math%C3%A9matiques,_physique_et_informatique) [_CPGE (Classe préparatoire aux grandes écoles)_](https://en.wikipedia.org/wiki/Classe_pr%C3%A9paratoire_aux_grandes_%C3%A9coles) cycle, and eventually contribute to high-impact security research and development.
 
 # Skills
 
@@ -52,5 +50,3 @@ I'm in the general track at Saint Félix-La Salle High School, where I'm prepari
 {{< project name="Externat des Enfants Nantais" logo="externat.webp" logoCorner="true" url="https://www.externat-chavagnes.com/" status="historical" statusLabel="Middle School" tagline="September 2022 to June 2024" >}}
 I went to Externat des Enfants Nantais Middle School during grade 8 and grade 9, where I earned the highest honors at the Diplôme National du Brevet, the French middle school diploma.
 {{< /project >}}
-
-<a style="display: none" rel="me" href="https://mastodon.social/@alexis_lecam">Mastodon</a>
