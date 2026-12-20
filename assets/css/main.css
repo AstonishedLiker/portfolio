@@ -870,7 +870,7 @@ a.card:hover {
 .showcase-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 1rem;
 }
 
 .showcase-item {
